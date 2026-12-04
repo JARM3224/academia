@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>NDSS Academia · Laboratorios Interactivos, Mentoría y Psicometría Saber 11</title>
   <meta name="description" content="Entrenamiento cognitivo basado en simulación HTML5, transferencia a libreta física, mentoría sincrónica 1:1 y análisis psicométrico Saber 11 para estudiantes y colegios en Colombia y Latinoamérica." />
-  <meta name="robots" content="index, follow" />
+  <meta name="author" content="NDSS Academia — Nova Digital Studio Systems" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#07111F" />
   <link rel="canonical" href="https://academia.ndss.workers.dev/" />
+  <link rel="alternate" hreflang="es-CO" href="https://academia.ndss.workers.dev/" />
+  <link rel="alternate" hreflang="es" href="https://academia.ndss.workers.dev/" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
@@ -21,9 +24,10 @@
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="NDSS Academia · Nova Digital Studio Systems" />
   <meta property="og:title" content="NDSS Academia · No memorices fórmulas. Entrena cómo piensas." />
-  <meta property="og:description" content="Simuladores interactivos en navegador, mentoría sincrónica y análisis por competencias para estudiantes Saber 11 e instituciones educativas." />
+  <meta property="og:description" content="Simuladores interactivos en navegador, transferencia a libreta física, mentoría sincrónica y análisis por competencias para estudiantes Saber 11 e instituciones educativas." />
   <meta property="og:url" content="https://academia.ndss.workers.dev/" />
   <meta property="og:image" content="https://academia.ndss.workers.dev/hero-ndss.webp" />
+  <meta property="og:image:alt" content="Entorno de laboratorios interactivos y analítica educativa NDSS Academia" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NDSS Academia · Ingeniería Pedagógica y Saber 11" />
   <meta name="twitter:description" content="Explora en vivo cómo se combinan simulación matemática, trabajo en libreta y diagnóstico por competencias." />
@@ -41,6 +45,13 @@
         "logo": "https://academia.ndss.workers.dev/logo-ndss.png",
         "description": "Sistema educativo orientado a la soberanía cognitiva mediante laboratorios interactivos HTML5, transferencia guiada a libreta física, mentoría sincrónica y evaluación psicométrica alineada con competencias Saber 11.",
         "areaServed": ["CO", "LATAM"],
+        "knowsAbout": [
+          "Soberanía cognitiva",
+          "Psicometría educativa Saber 11",
+          "Laboratorios interactivos HTML5",
+          "Evaluación por competencias",
+          "Planes de Mejoramiento Institucional (PMI)"
+        ],
         "sameAs": ["https://www.soberanocognitivo.com/"]
       },
       {
@@ -48,6 +59,22 @@
         "name": "NDSS Academia",
         "url": "https://academia.ndss.workers.dev/",
         "inLanguage": "es-CO"
+      },
+      {
+        "@type": "DefinedTermSet",
+        "name": "Marco conceptual NDSS",
+        "hasDefinedTerm": [
+          {
+            "@type": "DefinedTerm",
+            "name": "Soberanía Cognitiva",
+            "description": "Capacidad del estudiante para modelar un problema, manipular variables y sustentar su razonamiento sin depender de fórmulas memorizadas sin contexto."
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Micro-sprint analógico",
+            "description": "Pausa breve cronometrada durante un laboratorio digital para que el estudiante plantee y grafique en libreta física antes de validar su respuesta."
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -981,6 +1008,129 @@
     .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
     .foot-links a { text-decoration: none; color: #CBD5E1; transition: color 0.15s; }
     .foot-links a:hover { color: var(--sky-bright); }
+
+    /* Spotlight hover en tarjetas */
+    .spotlight { position: relative; overflow: hidden; }
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, -200px) var(--my, -200px), rgba(2, 132, 199, 0.07), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Matriz comparativa (SEO/GEO alta legibilidad) */
+    .matrix-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 14.5px;
+    }
+    table.cmp-table th, table.cmp-table td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.cmp-table thead th {
+      background: #F8FAFC;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    table.cmp-table thead th.ndss-col {
+      background: #EFF6FF;
+      color: var(--navy-900);
+    }
+    table.cmp-table tbody tr:last-child td { border-bottom: 0; }
+    table.cmp-table td.ndss-cell {
+      background: rgba(239, 246, 255, 0.45);
+      color: var(--navy-900);
+      font-weight: 500;
+    }
+
+    /* Explorador de 5 Áreas */
+    .area-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .area-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .area-pill:hover { border-color: var(--sky); color: var(--sky); }
+    .area-pill.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+    .area-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .area-card { grid-template-columns: 1fr; padding: 20px; } }
+    .area-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .area-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--navy-900);
+    }
+    .area-metric-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* Notas Técnicas (LinkedIn / Blogger / GEO) */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 880px) { .notes-grid { grid-template-columns: 1fr; } }
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .note-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .note-card h3 { margin: 8px 0 8px; font-size: 17.5px; color: var(--navy-900); line-height: 1.32; }
+    .note-card p { margin: 0 0 14px; font-size: 14.5px; color: var(--text); line-height: 1.58; }
   </style>
 </head>
 <body>
@@ -1289,6 +1439,68 @@
     </div>
   </section>
 
+  <!-- SECCIÓN 2B: ÁREAS SABER 11 & MATRIZ COMPARATIVA -->
+  <section id="areas" style="background:#FFFFFF; border-bottom:1px solid var(--border);">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">Cobertura curricular y criterio comparativo</span>
+        <h2>Cinco áreas evaluadas bajo un mismo estándar cognitivo</h2>
+        <p>Selecciona un área para ver cómo se entrenan sus competencias específicas antes de llegar al examen.</p>
+      </div>
+
+      <div data-reveal>
+        <div class="area-pills" role="tablist" aria-label="Áreas Saber 11">
+          <button type="button" class="area-pill active" role="tab" aria-selected="true" onclick="selArea('mat', this)">Matemáticas</button>
+          <button type="button" class="area-pill" role="tab" aria-selected="false" onclick="selArea('lec', this)">Lectura Crítica</button>
+          <button type="button" class="area-pill" role="tab" aria-selected="false" onclick="selArea('cie', this)">Ciencias Naturales</button>
+          <button type="button" class="area-pill" role="tab" aria-selected="false" onclick="selArea('soc', this)">Sociales y Ciudadanas</button>
+          <button type="button" class="area-pill" role="tab" aria-selected="false" onclick="selArea('ing', this)">Inglés</button>
+        </div>
+        <div id="areaPanel" class="area-card spotlight"></div>
+      </div>
+
+      <div style="margin-top:52px;" data-reveal>
+        <div class="sec-head" style="margin-bottom:20px;">
+          <span class="sec-tag">Criterio técnico</span>
+          <h3 style="margin:0 0 8px; font-size:clamp(22px, 2.7vw, 28px); color:var(--navy-900);">Preparación convencional vs. Arquitectura NDSS</h3>
+        </div>
+        <div class="matrix-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Dimensión</th>
+                <th>Modelo convencional de clase / banco estático</th>
+                <th class="ndss-col">Arquitectura NDSS Academia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Construcción del concepto</strong></td>
+                <td>Diapositivas pasivas y memorización de fórmulas o trucos sin variación de parámetros.</td>
+                <td class="ndss-cell">Simuladores HTML5 manipulables en tiempo real donde el estudiante observa causa y efecto.</td>
+              </tr>
+              <tr>
+                <td><strong>Retención y escritura</strong></td>
+                <td>Consumo exclusivamente digital o lectura pasiva sin pausa estructurada de planteamiento.</td>
+                <td class="ndss-cell">Micro-sprints analógicos cronometrados en libreta física antes de pasar a validación.</td>
+              </tr>
+              <tr>
+                <td><strong>Retroalimentación del error</strong></td>
+                <td>Calificación binaria (correcto / incorrecto) con clave al final del cuadernillo.</td>
+                <td class="ndss-cell">Diagnóstico socrático por distractor, competencia y componente evaluado.</td>
+              </tr>
+              <tr>
+                <td><strong>Trazabilidad institucional</strong></td>
+                <td>Promedios generales tardíos en hojas de cálculo desconectadas del aula.</td>
+                <td class="ndss-cell">Tableros por rol (Rectoría, Jefatura de Área, Docente) vinculados al PMI en tiempo real.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SECCIÓN 3: RUTAS B2C / B2B -->
   <section id="rutas">
     <div class="wrap">
@@ -1356,6 +1568,52 @@
           </button>
         </div>
         <div id="diagResult" class="diag-res hidden" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4B: NOTAS TÉCNICAS (REFERENCIA PARA LINKEDIN / BLOGGER / GEO) -->
+  <section id="notas" style="background:#FFFFFF; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">Notas técnicas y fundamentos</span>
+        <h2>Principios que sustentan el método</h2>
+        <p>Síntesis breves sobre por qué cambiamos la forma de entrenar comprensión, razonamiento y evaluación.</p>
+      </div>
+      <div class="notes-grid" data-reveal>
+        <article class="note-card spotlight">
+          <div>
+            <span class="mono" style="font-size:11.5px; font-weight:700; color:var(--sky);">NOTA 01 · DIDÁCTICA</span>
+            <h3>Por qué ver clases grabadas genera ilusión de competencia</h3>
+            <p>Comprender la explicación de un docente activa el reconocimiento pasivo, pero no construye recuperación activa. Manipular variables antes de ver la fórmula obliga al estudiante a formular hipótesis propias.</p>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
+            <span>Fase 02 · Explora</span>
+            <button type="button" class="btn" style="padding:6px 11px; font-size:12px;" onclick="copySectionUrl('notas', this)">Copiar enlace</button>
+          </div>
+        </article>
+        <article class="note-card spotlight">
+          <div>
+            <span class="mono" style="font-size:11.5px; font-weight:700; color:var(--emerald);">NOTA 02 · COGNICIÓN</span>
+            <h3>El papel de la libreta física en la era de la simulación</h3>
+            <p>La pantalla agiliza el experimento, pero el papel fija la estructura del argumento. Detener el simulador durante dos minutos para trazar ejes y ecuaciones en cuaderno reduce errores impulsivos en pruebas escritas.</p>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
+            <span>Fase 03 · Reflexiona</span>
+            <button type="button" class="btn" style="padding:6px 11px; font-size:12px;" onclick="copySectionUrl('notas', this)">Copiar enlace</button>
+          </div>
+        </article>
+        <article class="note-card spotlight">
+          <div>
+            <span class="mono" style="font-size:11.5px; font-weight:700; color:var(--navy-700);">NOTA 03 · PSICOMETRÍA</span>
+            <h3>Cada distractor bien diseñado revela un modelo mental</h3>
+            <p>En pruebas estandarizadas, las opciones incorrectas no son aleatorias: representan sesgos específicos (confundir eventos dependientes con independientes, invertir tasas o leer mal un eje). Diagnosticar el distractor acelera la mejora.</p>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
+            <span>Fase 04 · Valida</span>
+            <button type="button" class="btn" style="padding:6px 11px; font-size:12px;" onclick="copySectionUrl('notas', this)">Copiar enlace</button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1786,9 +2044,97 @@
     `;
   };
 
-  // Inicialización del laboratorio de muestra
+  // ===== 6. EXPLORADOR DE 5 ÁREAS SABER 11 =====
+  const AREAS_DATA = {
+    mat: {
+      tag: "Razonamiento cuantitativo",
+      title: "Matemáticas: modelación y análisis bajo incertidumbre",
+      desc: "Simuladores interactivos de probabilidad, funciones, geometría métrica y variación de tasas donde el estudiante cambia parámetros y verifica en libreta antes de enfrentar ítems tipo Saber 11.",
+      tags: ["Interpretación y representación", "Formulación y ejecución", "Argumentación"],
+      focus: "Énfasis en lectura de gráficas, probabilidad condicionada y proporcionalidad."
+    },
+    lec: {
+      tag: "Comprensión e inferencia",
+      title: "Lectura Crítica: estructura argumentativa e intencionalidad",
+      desc: "Entrenamiento en descomposición de tesis, identificación de supuestos implícitos y contraste entre textos continuos y discontinuos (infografías, tablas y caricaturas).",
+      tags: ["Contenido local del texto", "Articulación global", "Reflexión y evaluación"],
+      focus: "Énfasis en detección de falacias, tono del autor y relación entre premisas."
+    },
+    cie: {
+      tag: "Indagación científica",
+      title: "Ciencias Naturales: variables experimentales y modelos",
+      desc: "Análisis de fenómenos físicos, químicos y biológicos mediante control de variables, interpretación de tablas experimentales y predicción de tendencias.",
+      tags: ["Uso comprensivo del conocimiento", "Explicación de fenómenos", "Indagación"],
+      focus: "Énfasis en diseño experimental, conservación de energía y equilibrio químico."
+    },
+    soc: {
+      tag: "Pensamiento sistémico",
+      title: "Sociales y Ciudadanas: multiperspectivismo y Constitución",
+      desc: "Evaluación de conflictos históricos, económicos y ciudadanos contrastando fuentes primarias, actores sociales y mecanismos constitucionales.",
+      tags: ["Pensamiento social", "Interpretación y análisis de perspectivas", "Pensamiento reflexivo y sistémico"],
+      focus: "Énfasis en análisis de fuentes, derechos fundamentales y contexto histórico."
+    },
+    ing: {
+      tag: "Competencia comunicativa (MCER)",
+      title: "Inglés: comprensión funcional, léxica y pragmática",
+      desc: "Práctica progresiva desde avisos cotidianos e inferencia contextual hasta lectura literal e inferencial alineada con niveles A- a B+ del Marco Común Europeo.",
+      tags: ["Vocabulario en contexto", "Diálogos funcionales", "Lectura literal e inferencial"],
+      focus: "Énfasis en conectores lógicos, intención comunicativa y cohesión textual."
+    }
+  };
+
+  window.selArea = (key, btn) => {
+    document.querySelectorAll(".area-pill").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    if (btn) {
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+    }
+    const a = AREAS_DATA[key];
+    const panel = document.getElementById("areaPanel");
+    if (!panel || !a) return;
+    panel.innerHTML = `
+      <div>
+        <span class="mono" style="font-size:12px; font-weight:700; color:var(--sky); text-transform:uppercase;">${a.tag}</span>
+        <h3 style="margin:6px 0 10px; font-size:21px; color:var(--navy-900);">${a.title}</h3>
+        <p style="margin:0; font-size:15px; color:var(--text); line-height:1.62;">${a.desc}</p>
+        <div class="area-tags">${a.tags.map((t) => `<span class="area-tag">${t}</span>`).join("")}</div>
+      </div>
+      <div class="area-metric-box">
+        <span class="mono" style="font-size:11px; color:var(--muted); text-transform:uppercase;">Foco operativo</span>
+        <p style="margin:6px 0 14px; font-size:14px; color:var(--navy-900); font-weight:600; line-height:1.5;">${a.focus}</p>
+        <a href="#diagnostico" class="btn btn-primary" style="width:100%;">Ver ruta de preparación →</a>
+      </div>
+    `;
+  };
+
+  window.copySectionUrl = (id, btn) => {
+    const url = `${window.location.origin}/#${id}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = "Enlace copiado";
+          setTimeout(() => { btn.textContent = prev; }, 1800);
+        }
+      }).catch(() => {});
+    }
+  };
+
+  document.querySelectorAll(".spotlight").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  });
+
+  // Inicialización del laboratorio de muestra y selector de áreas
   renderDemo();
   renderDemoQuiz();
+  selArea("mat", document.querySelector(".area-pill"));
 })();
 </script>
 </body>

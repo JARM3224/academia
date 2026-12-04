@@ -1,0 +1,19 @@
+# NDSS Academia — Nova Digital Studio Systems
+
+> Plataforma de ingeniería pedagógica enfocada en soberanía cognitiva, simulación interactiva HTML5, transferencia a libreta física, mentoría sincrónica y psicometría aplicada para Saber 11 e instituciones educativas en Colombia y Latinoamérica.
+
+## Sitio oficial
+- Portal público: https://academia.ndss.workers.dev/
+- Campus operativo: https://ndss-calificador.pages.dev/
+- Inscripciones familias (B2C): https://ndss-calificador.pages.dev/inscripcion.html
+- Convenios colegios (B2B): https://ndss-calificador.pages.dev/colegios.html
+- Política de tratamiento de datos (Ley 1581 de 2012): https://academia.ndss.workers.dev/politica-datos-ndss.pdf
+
+## Conceptos clave del método NDSS
+- **Soberanía Cognitiva:** Capacidad del estudiante para modelar un problema, contrastar variables y justificar su respuesta con criterio propio sin depender de memorización mecánica de trucos.
+- **Ciclo en 4 fases:** Comprende (contexto breve) → Explora (simulador HTML5 manipulable) → Reflexiona (micro-sprint analógico en libreta física) → Valida (ítems parametrizados y retroalimentación sobre distractores).
+- **Psicometría aplicada:** Evaluación desagregada por competencia, componente y tipo de error conceptual, tanto para acompañamiento individual 1:1 como para Planes de Mejoramiento Institucional (PMI) en colegios.
+
+## Públicos y ediciones
+- **Familias y estudiantes (B2C):** Preparación Saber 11 sabatina o 1:1, laboratorios interactivos, simulacros y reportes periódicos para acudientes.
+- **Colegios e instituciones (B2B):** Entorno multi-rol (rectoría, jefatura de área, docentes), calificación híbrida presencial (hojas OMR) y digital, y analítica para consejos académicos.
