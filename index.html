@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NDSS Academia · Laboratorios Interactivos, Mentoría y Psicometría Saber 11</title>
+  <meta name="description" content="Entrenamiento cognitivo basado en simulación HTML5, transferencia a libreta física, mentoría sincrónica 1:1 y análisis psicométrico Saber 11 para estudiantes y colegios en Colombia y Latinoamérica." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#07111F" />
+  <link rel="canonical" href="https://academia.ndss.workers.dev/" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <!-- Tipografía técnica legible con display=swap para cero bloqueo de renderizado -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- OpenGraph / LinkedIn / Blogger / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="NDSS Academia · Nova Digital Studio Systems" />
+  <meta property="og:title" content="NDSS Academia · No memorices fórmulas. Entrena cómo piensas." />
+  <meta property="og:description" content="Simuladores interactivos en navegador, mentoría sincrónica y análisis por competencias para estudiantes Saber 11 e instituciones educativas." />
+  <meta property="og:url" content="https://academia.ndss.workers.dev/" />
+  <meta property="og:image" content="https://academia.ndss.workers.dev/hero-ndss.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NDSS Academia · Ingeniería Pedagógica y Saber 11" />
+  <meta name="twitter:description" content="Explora en vivo cómo se combinan simulación matemática, trabajo en libreta y diagnóstico por competencias." />
+  <meta name="twitter:image" content="https://academia.ndss.workers.dev/hero-ndss.webp" />
+
+  <!-- GEO (Generative Engine Optimization · Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "NDSS Academia — Nova Digital Studio Systems",
+        "url": "https://academia.ndss.workers.dev/",
+        "logo": "https://academia.ndss.workers.dev/logo-ndss.png",
+        "description": "Sistema educativo orientado a la soberanía cognitiva mediante laboratorios interactivos HTML5, transferencia guiada a libreta física, mentoría sincrónica y evaluación psicométrica alineada con competencias Saber 11.",
+        "areaServed": ["CO", "LATAM"],
+        "sameAs": ["https://www.soberanocognitivo.com/"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "NDSS Academia",
+        "url": "https://academia.ndss.workers.dev/",
+        "inLanguage": "es-CO"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué diferencia a NDSS Academia de un PreICFES convencional?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En lugar de exposición pasiva o memorización de atajos, cada unidad combina simulación interactiva de variables, pausas breves de escritura en libreta física y retroalimentación socrática que identifica el error conceptual detrás de cada distractor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo opera NDSS Academia para colegios e instituciones educativas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Las instituciones acceden a ediciones dedicadas por rol (rectoría, jefatura de área y docentes) con evaluación híbrida presencial y digital, desglose psicométrico por competencia y trazabilidad del Plan de Mejoramiento Institucional (PMI)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Requiere equipos especializados o conexión de alta velocidad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Los laboratorios y vistas de estudio se ejecutan localmente en el navegador en formato web progresivo (PWA), funcionando con fluidez en celulares Android, iPhone, tabletas y computadores de gama básica."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se gestiona la privacidad y protección de datos de menores?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El sistema opera bajo la Ley 1581 de 2012 (Habeas Data en Colombia), con autorización previa del acudiente, acceso verificado sin contraseñas débiles y aislamiento estricto por rol e institución."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --ink: #0F172A;
+      --text: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --navy-950: #07111F;
+      --navy-900: #0B1B30;
+      --navy-800: #112A48;
+      --navy-700: #1B3D66;
+
+      --sky: #0284C7;
+      --sky-bright: #38BDF8;
+      --sky-soft: #E0F2FE;
+      --emerald: #059669;
+      --emerald-bright: #34D399;
+      --emerald-soft: #D1FAE5;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --rose: #E11D48;
+      --rose-soft: #FFE4E6;
+
+      --radius: 18px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 16px 40px rgba(7, 17, 31, 0.08);
+      --shadow-lg: 0 28px 64px rgba(7, 17, 31, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .hidden { display: none !important; }
+
+    /* Scroll reveal (progresivo: visible si JS está desactivado o en crawlers) */
+    .js-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Sticky Header + Scroll Progress */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(7, 17, 31, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      color: #F8FAFC;
+    }
+    .scroll-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky-bright), var(--emerald-bright));
+      transition: width 0.08s linear;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .brand strong {
+      font-size: 16px;
+      color: #FFFFFF;
+      display: block;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+    .brand span {
+      font-size: 11.5px;
+      color: #94A3B8;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+    @media (max-width: 880px) { .nav-links { display: none; } }
+    .nav-cta { display: flex; gap: 9px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 17px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { background: #F1F5F9; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-dark-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .btn-primary {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-color: var(--navy-900);
+      box-shadow: 0 8px 22px rgba(7, 17, 31, 0.18);
+    }
+    .btn-primary:hover { background: var(--navy-800); }
+    .btn-sky {
+      background: var(--sky);
+      color: #FFFFFF;
+      border-color: var(--sky);
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.28);
+    }
+    .btn-sky:hover { background: #0369A1; border-color: #0369A1; }
+    .btn-lg { padding: 13px 23px; font-size: 15px; border-radius: 13px; }
+    @media (max-width: 520px) {
+      .nav-cta .btn { padding: 8px 12px; font-size: 13px; }
+    }
+
+    /* HERO INMERSIVO CON CANVAS INTERACTIVO */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.12), transparent 40%),
+        linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 58%, #0E2644 100%);
+      color: #F8FAFC;
+      padding: 74px 0 84px;
+      overflow: hidden;
+    }
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 940px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero { padding: 52px 0 60px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 39, 68, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #BAE6FD;
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.7vw, 54px);
+      line-height: 1.07;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .hero h1 span {
+      background: linear-gradient(95deg, #38BDF8 0%, #6EE7B7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 17.5px;
+      color: #CBD5E1;
+      max-width: 570px;
+      line-height: 1.66;
+    }
+    .hero-lead strong { color: #FFFFFF; font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    @media (max-width: 520px) { .hero-metrics { grid-template-columns: 1fr; gap: 12px; } }
+    .hm strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .hm span {
+      font-size: 12.5px;
+      color: #94A3B8;
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* Hero Right Frame */
+    .hero-visual {
+      background: rgba(15, 29, 51, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 24px;
+      padding: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .hero-visual:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .visual-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 6px 11px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i {
+      width: 8px; height: 8px; border-radius: 50%; display: block;
+      background: rgba(148, 163, 184, 0.45);
+    }
+    .hero-visual img {
+      width: 100%;
+      border-radius: 15px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .t-pill {
+      background: rgba(7, 17, 31, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .t-pill span {
+      display: block;
+      font-size: 10.5px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .t-pill strong {
+      display: block;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    @media (max-width: 760px) { section { padding: 54px 0; } }
+    .sec-head { max-width: 730px; margin-bottom: 36px; }
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      margin-bottom: 9px;
+    }
+    .sec-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.3vw, 38px);
+      line-height: 1.14;
+      color: var(--navy-900);
+    }
+    .sec-head p {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    /* SECTION 1: INTERACTIVE LAB DEMO */
+    .demo-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .demo-shell { grid-template-columns: 1fr; padding: 20px; }
+    }
+    .urn-stage {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    #demoCanvas {
+      width: 100%;
+      max-width: 440px;
+      height: 195px;
+      display: block;
+      margin: 0 auto;
+    }
+    .spark-wrap {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .spark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    #convCanvas {
+      width: 100%;
+      height: 68px;
+      display: block;
+    }
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) { .ctrl-grid { grid-template-columns: 1fr; } }
+    .ctrl-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #F8FAFC;
+    }
+    .dot-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--navy-900);
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .step-btn:hover { background: #E0F2FE; border-color: var(--sky); }
+    .sim-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .sim-bar .btn { padding: 9px 13px; font-size: 13.5px; }
+    .stat-bars {
+      margin-top: 14px;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+    }
+    .bar-track {
+      height: 9px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Socratic Right Column */
+    .socratic-panel {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--sky-soft);
+      color: #0369A1;
+      margin-bottom: 12px;
+    }
+    .s-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.16s, background 0.16s, transform 0.12s;
+    }
+    .s-opt:hover:not(:disabled) {
+      border-color: var(--sky);
+      background: #F0F9FF;
+      transform: translateX(2px);
+    }
+    .s-opt.ok { border-color: var(--emerald); background: var(--emerald-soft); color: #064E3B; }
+    .s-opt.bad { border-color: var(--rose); background: var(--rose-soft); color: #881337; }
+    .s-fb {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.58;
+      background: #ECFDF5;
+      border-left: 4px solid var(--emerald);
+      color: #064E3B;
+    }
+    .s-fb.bad {
+      background: #FFFBEB;
+      border-left-color: var(--amber);
+      color: #78350F;
+    }
+    .demo-footnote {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* SECTION 2: INTERACTIVE ARCHITECTURE EXPLORER (DARK TECH) */
+    .arch-section {
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #F8FAFC;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .arch-section .sec-head h2 { color: #FFFFFF; }
+    .arch-section .sec-head p { color: #94A3B8; }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .arch-grid { grid-template-columns: 1fr; } }
+    .arch-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .arch-tab {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: #CBD5E1;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.16s;
+    }
+    .arch-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .arch-tab.active {
+      background: rgba(14, 165, 233, 0.13);
+      border-color: var(--sky-bright);
+      color: #FFFFFF;
+      transform: translateX(4px);
+    }
+    .arch-tab .t-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky-bright);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .arch-tab strong {
+      display: block;
+      font-size: 17px;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+    .arch-tab p {
+      margin: 0;
+      font-size: 14px;
+      color: #94A3B8;
+      line-height: 1.5;
+    }
+    .arch-tab.active p { color: #CBD5E1; }
+
+    .arch-stage {
+      background: rgba(15, 29, 51, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+    .stage-panel { animation: fadeSlide 0.3s ease; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    @media (max-width: 520px) { .spec-grid { grid-template-columns: 1fr; } }
+    .spec-card {
+      background: rgba(7, 17, 31, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .spec-card span {
+      display: block;
+      font-size: 11px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .spec-card strong {
+      display: block;
+      font-size: 14px;
+      color: #F8FAFC;
+      margin-top: 3px;
+    }
+    .phase-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    @media (max-width: 620px) { .phase-flow { grid-template-columns: repeat(2, 1fr); } }
+    .phase-node {
+      background: rgba(7, 17, 31, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .phase-node.highlight {
+      border-color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .phase-node span {
+      display: block;
+      font-size: 11px;
+      color: var(--sky-bright);
+      margin-bottom: 4px;
+    }
+    .phase-node.highlight span { color: var(--emerald-bright); }
+    .phase-node strong { font-size: 14px; color: #FFFFFF; display: block; }
+    .phase-node small { font-size: 12px; color: #94A3B8; display: block; margin-top: 4px; }
+
+    .comp-row { margin-top: 12px; }
+    .comp-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #E2E8F0;
+      margin-bottom: 5px;
+    }
+    .comp-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .comp-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toggle-pills {
+      display: inline-flex;
+      background: rgba(7, 17, 31, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .toggle-pills button {
+      border: 0;
+      background: transparent;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .toggle-pills button.active {
+      background: var(--sky);
+      color: #FFFFFF;
+    }
+
+    /* SECTION 3: DUAL TRACKS B2C / B2B */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .track-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .track-card h3 {
+      margin: 6px 0 10px;
+      font-size: 22px;
+      color: var(--navy-900);
+    }
+    .track-card p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 24px;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .check-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* SECTION 4: DIAGNOSTIC */
+    .diag-box {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .diag-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (max-width: 780px) {
+      .diag-opts { grid-template-columns: 1fr; }
+      .diag-box { padding: 24px; }
+    }
+    .diag-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s, transform 0.14s;
+    }
+    .diag-btn:hover, .diag-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--sky-bright);
+      transform: translateY(-2px);
+    }
+    .diag-btn strong { display: block; font-size: 16px; margin-bottom: 5px; }
+    .diag-btn span { font-size: 13.5px; color: #CBD5E1; line-height: 1.48; display: block; }
+    .diag-res {
+      margin-top: 20px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 22px 24px;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    /* SECTION 5: FAQ */
+    details.faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 17px 20px;
+      margin-bottom: 10px;
+      transition: border-color 0.16s;
+    }
+    details.faq[open] { border-color: var(--sky); }
+    details.faq summary {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy-900);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--sky);
+      transition: transform 0.2s;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin: 12px 0 0;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.62;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      color: #94A3B8;
+      padding: 44px 0;
+      font-size: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .foot-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-links a { text-decoration: none; color: #CBD5E1; transition: color 0.15s; }
+    .foot-links a:hover { color: var(--sky-bright); }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="brand">
+      <img src="./logo-ndss.png" alt="Logo NDSS Academia" />
+      <div>
+        <strong>NDSS Academia</strong>
+        <span>Soberanía Cognitiva</span>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#demo">Simulador</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#rutas">Familias y Colegios</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#preguntas">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://ndss-calificador.pages.dev/" class="btn btn-dark-ghost">Ingresar al Campus</a>
+      <a href="https://ndss-calificador.pages.dev/inscripcion.html" class="btn btn-sky">Inscribirme</a>
+    </div>
+  </div>
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- HERO INMERSIVO -->
+  <section class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Ingeniería Pedagógica · Colombia y Latinoamérica
+        </div>
+        <h1>No memorices fórmulas.<br><span>Entrena cómo piensas.</span></h1>
+        <p class="hero-lead">
+          Integramos <strong>laboratorios interactivos en navegador</strong>, transferencia guiada a libreta física, mentoría sincrónica 1:1 y análisis psicométrico Saber 11 para que estudiantes y colegios tomen decisiones con evidencia.
+        </p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-sky btn-lg">Probar laboratorio de muestra</a>
+          <a href="#diagnostico" class="btn btn-dark-ghost btn-lg">Diagnóstico en 15 seg</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hm">
+            <strong class="mono">4 fases</strong>
+            <span>Comprende · Explora · Reflexiona · Valida</span>
+          </div>
+          <div class="hm">
+            <strong class="mono">HTML5 local</strong>
+            <span>Simuladores sin latencia en celular o PC</span>
+          </div>
+          <div class="hm">
+            <strong class="mono">Ley 1581</strong>
+            <span>Aislamiento por rol y Habeas Data</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-topbar">
+          <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="mono">academia.ndss · entorno interactivo</span>
+        </div>
+        <img src="./hero-ndss.webp" alt="Vista del ecosistema educativo NDSS Academia" />
+        <div class="telemetry-strip">
+          <div class="t-pill">
+            <span>Modelo</span>
+            <strong>Aprender haciendo</strong>
+          </div>
+          <div class="t-pill">
+            <span>Evaluación</span>
+            <strong>Por competencia</strong>
+          </div>
+          <div class="t-pill">
+            <span>Acceso</span>
+            <strong>PWA multiplataforma</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 1: LABORATORIO DE MUESTRA (ENCAPSULADO, CERO SECRETOS INTERNOS) -->
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">Muestra interactiva en navegador</span>
+        <h2>Experimenta el método antes de decidir</h2>
+        <p>Modifica la composición de la urna, ejecuta extracciones aleatorias y observa cómo la frecuencia experimental converge hacia el modelo teórico. Luego contrasta tu criterio en el reto socrático.</p>
+      </div>
+
+      <div class="demo-shell" data-reveal>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+            <strong style="font-size:16.5px; color:var(--navy-900);">1. Urna manipulable y curva de convergencia</strong>
+            <span id="demoStatus" class="mono" style="font-size:12.5px; color:var(--sky); font-weight:700;">n = 0 ensayos</span>
+          </div>
+
+          <div class="urn-stage">
+            <canvas id="demoCanvas" width="440" height="195"></canvas>
+            <div class="spark-wrap">
+              <div class="spark-head">
+                <span>Convergencia empírica vs. valor teórico (línea punteada)</span>
+                <strong id="lblDelta" class="mono" style="color:var(--navy-900);">|Δ| —</strong>
+              </div>
+              <canvas id="convCanvas" width="400" height="68"></canvas>
+            </div>
+          </div>
+
+          <div class="ctrl-grid">
+            <div class="ctrl-box">
+              <span style="font-size:14px; font-weight:600;"><i class="dot-swatch" style="background:#0284C7;"></i>Azules</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button type="button" class="step-btn" onclick="adjDemo('blue', -1)" aria-label="Reducir esferas azules">−</button>
+                <strong id="lblBlue" class="mono" style="min-width:20px; text-align:center;">4</strong>
+                <button type="button" class="step-btn" onclick="adjDemo('blue', 1)" aria-label="Aumentar esferas azules">+</button>
+              </div>
+            </div>
+            <div class="ctrl-box">
+              <span style="font-size:14px; font-weight:600;"><i class="dot-swatch" style="background:#E11D48;"></i>Coral</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button type="button" class="step-btn" onclick="adjDemo('red', -1)" aria-label="Reducir esferas coral">−</button>
+                <strong id="lblRed" class="mono" style="min-width:20px; text-align:center;">6</strong>
+                <button type="button" class="step-btn" onclick="adjDemo('red', 1)" aria-label="Aumentar esferas coral">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-bar">
+            <button type="button" class="btn btn-primary" onclick="simularDemo(10)">+10 ensayos</button>
+            <button type="button" class="btn btn-sky" onclick="simularDemo(100)">+100 ensayos</button>
+            <button type="button" class="btn" onclick="simularDemo(500)">+500</button>
+            <button type="button" class="btn" onclick="resetDemo()">Reiniciar</button>
+          </div>
+
+          <div class="stat-bars">
+            <div>
+              <div style="display:flex; justify-content:space-between;">
+                <span style="color:var(--text);">Probabilidad teórica P(Azul)</span>
+                <strong id="lblTeo" class="mono">40.0% (2/5)</strong>
+              </div>
+              <div class="bar-track"><div id="barTeo" class="bar-fill" style="width:40%; background:#0284C7;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between;">
+                <span style="color:var(--text);">Frecuencia experimental observada</span>
+                <strong id="lblExp" class="mono">—</strong>
+              </div>
+              <div class="bar-track"><div id="barExp" class="bar-fill" style="width:0%; background:#059669;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="socratic-panel">
+          <span class="pill-tag">2 · Validación socrática sincronizada</span>
+          <strong style="display:block; font-size:17px; color:var(--navy-900); line-height:1.48; margin-bottom:12px;">
+            Con <span id="qBlue" class="mono">4</span> esferas azules y <span id="qRed" class="mono">6</span> coral, si extraes 2 esferas seguidas <u>sin devolver la primera</u>, ¿cuál es la probabilidad de que ambas sean azules?
+          </strong>
+          <div id="demoQuizOpts" role="group" aria-label="Opciones de respuesta"></div>
+          <div id="demoQuizFb" class="hidden" aria-live="polite"></div>
+          <div class="demo-footnote">
+            En los laboratorios completos del campus, cada estación integra introducción audiovisual breve, manipulación de variables, trazo estructurado en libreta física y generación algorítmica de nuevos ítems para comprobar transferencia real.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: ARQUITECTURA INTERACTIVA -->
+  <section id="arquitectura" class="arch-section">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag" style="color:var(--sky-bright);">Arquitectura pedagógica y técnica</span>
+        <h2>Cómo se conectan simulación, papel y psicometría</h2>
+        <p>Cada componente cumple una función precisa dentro del ciclo de aprendizaje. Selecciona una capa para inspeccionar su lógica operativa.</p>
+      </div>
+
+      <div class="arch-grid" data-reveal>
+        <div class="arch-tabs" role="tablist" aria-label="Capas de la arquitectura NDSS">
+          <button type="button" class="arch-tab active" role="tab" aria-selected="true" onclick="selArch('sim', this)">
+            <span class="t-num mono">CAPA 01</span>
+            <strong>Simulación en navegador</strong>
+            <p>Manipulación directa de variables en HTML5 y Canvas 2D para construir intuición antes de formalizar ecuaciones.</p>
+          </button>
+          <button type="button" class="arch-tab" role="tab" aria-selected="false" onclick="selArch('lib', this)">
+            <span class="t-num mono">CAPA 02</span>
+            <strong>Transferencia a libreta física</strong>
+            <p>Pausas cronometradas fuera de pantalla para que el estudiante grafique, plantee y argumente por escrito antes de validar.</p>
+          </button>
+          <button type="button" class="arch-tab" role="tab" aria-selected="false" onclick="selArch('psi', this)">
+            <span class="t-num mono">CAPA 03</span>
+            <strong>Psicometría por competencia</strong>
+            <p>Lectura desagregada por competencia, componente y distractor para orientar mentoría individual o planes institucionales.</p>
+          </button>
+        </div>
+
+        <div class="arch-stage">
+          <!-- Panel 1 -->
+          <div id="panel-sim" class="stage-panel">
+            <div>
+              <span class="mono" style="font-size:12px; color:var(--sky-bright);">CAPA 01 · EJECUCIÓN EN CLIENTE</span>
+              <h3 style="margin:6px 0 10px; font-size:23px; color:#FFFFFF;">Comprensión por exploración controlada</h3>
+              <p style="margin:0; color:#CBD5E1; font-size:15px;">
+                Los laboratorios se ejecutan de forma nativa en el navegador del estudiante. Al eliminar tiempos de carga y dependencia constante del servidor durante la práctica, el foco permanece en la relación causa–efecto del fenómeno estudiado.
+              </p>
+            </div>
+            <div class="spec-grid">
+              <div class="spec-card">
+                <span>Motor visual</span>
+                <strong>HTML5 · Canvas 2D · SVG</strong>
+              </div>
+              <div class="spec-card">
+                <span>Disponibilidad</span>
+                <strong>Celular, tableta y escritorio</strong>
+              </div>
+              <div class="spec-card">
+                <span>Evaluación en vivo</span>
+                <strong>Ítems parametrizados dinámicos</strong>
+              </div>
+              <div class="spec-card">
+                <span>Trazabilidad</span>
+                <strong>Avance verificado por estación</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2 -->
+          <div id="panel-lib" class="stage-panel hidden">
+            <div>
+              <span class="mono" style="font-size:12px; color:var(--emerald-bright);">CAPA 02 · SOBERANÍA COGNITIVA</span>
+              <h3 style="margin:6px 0 10px; font-size:23px; color:#FFFFFF;">La pantalla modela; la libreta consolida</h3>
+              <p style="margin:0; color:#CBD5E1; font-size:15px;">
+                Aprender únicamente tocando opciones genera ilusión de dominio. Por eso cada laboratorio incluye un micro-sprint analógico: el estudiante detiene la interacción digital, registra su procedimiento en papel y luego lo contrasta en clase o validación.
+              </p>
+            </div>
+            <div class="phase-flow">
+              <div class="phase-node">
+                <span class="mono">01</span>
+                <strong>Comprende</strong>
+                <small>Contexto breve</small>
+              </div>
+              <div class="phase-node">
+                <span class="mono">02</span>
+                <strong>Explora</strong>
+                <small>Variables en vivo</small>
+              </div>
+              <div class="phase-node highlight">
+                <span class="mono">03</span>
+                <strong>Reflexiona</strong>
+                <small>Trazo en papel</small>
+              </div>
+              <div class="phase-node">
+                <span class="mono">04</span>
+                <strong>Valida</strong>
+                <small>Transferencia</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3 -->
+          <div id="panel-psi" class="stage-panel hidden">
+            <div>
+              <span class="mono" style="font-size:12px; color:var(--sky-bright);">CAPA 03 · ANALÍTICA APLICADA</span>
+              <h3 style="margin:6px 0 8px; font-size:23px; color:#FFFFFF;">Diagnóstico por competencia, no solo una nota</h3>
+              <p style="margin:0; color:#CBD5E1; font-size:15px;">
+                Cada respuesta incorrecta entrega información técnica sobre el sesgo cometido. Esto permite priorizar refuerzos exactos tanto en seguimiento individual como en consejos académicos.
+              </p>
+              <div class="toggle-pills" role="group" aria-label="Vista de analítica">
+                <button type="button" class="active" onclick="setPsiView('b2c', this)">Vista Estudiante</button>
+                <button type="button" onclick="setPsiView('b2b', this)">Vista Cohorte Colegio</button>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="comp-row">
+                <div class="comp-row-head">
+                  <span>Interpretación y representación</span>
+                  <strong id="psiVal1" class="mono">78%</strong>
+                </div>
+                <div class="comp-track"><div id="psiBar1" class="comp-fill" style="width:78%; background:#38BDF8;"></div></div>
+              </div>
+              <div class="comp-row">
+                <div class="comp-row-head">
+                  <span>Formulación y ejecución</span>
+                  <strong id="psiVal2" class="mono">64%</strong>
+                </div>
+                <div class="comp-track"><div id="psiBar2" class="comp-fill" style="width:64%; background:#34D399;"></div></div>
+              </div>
+              <div class="comp-row">
+                <div class="comp-row-head">
+                  <span>Argumentación y validación</span>
+                  <strong id="psiVal3" class="mono">59%</strong>
+                </div>
+                <div class="comp-track"><div id="psiBar3" class="comp-fill" style="width:59%; background:#FBBF24;"></div></div>
+              </div>
+              <div id="psiNote" style="margin-top:12px; font-size:13px; color:#94A3B8;">
+                Foco sugerido: reforzar justificación de condiciones de dependencia en sesiones de mentoría.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: RUTAS B2C / B2B -->
+  <section id="rutas">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">Ediciones dedicadas por perfil</span>
+        <h2>Una ruta para familias y otra para instituciones educativas</h2>
+        <p>Cada usuario opera en una interfaz diseñada para su rol, evitando sobrecarga visual y separando la gestión institucional del estudio individual.</p>
+      </div>
+
+      <div class="grid-2" data-reveal>
+        <article class="track-card" style="border-top:4px solid var(--sky);">
+          <div>
+            <span class="sec-tag">Familias y Estudiantes (B2C)</span>
+            <h3>Preparación Saber 11 y Mentoría</h3>
+            <p>Acompañamiento estructurado sabatino o personalizado 1:1 con sesiones sincrónicas, videoteca de repaso, laboratorios interactivos y simulacros con análisis detallado.</p>
+            <ul class="check-list">
+              <li>Portal dedicado instalable (PWA) para estudiante y acudiente</li>
+              <li>Seguimiento transparente de asistencia, entregas y progreso real</li>
+              <li>Práctica libre filtrada por área, competencia y componente</li>
+            </ul>
+          </div>
+          <div>
+            <a href="https://ndss-calificador.pages.dev/inscripcion.html" class="btn btn-sky">Consultar planes e inscripción →</a>
+          </div>
+        </article>
+
+        <article class="track-card" style="border-top:4px solid var(--navy-900);">
+          <div>
+            <span class="sec-tag" style="color:var(--navy-900);">Colegios y Directivos (B2B)</span>
+            <h3>Evaluación Institucional, Calificación y PMI</h3>
+            <p>Entorno multi-rol para rectoría, jefaturas de área y docentes con trazabilidad continua del Plan de Mejoramiento Institucional para grados 8.° a 11.°.</p>
+            <ul class="check-list">
+              <li>Ediciones dedicadas: Consulta Lite, Gestión PMI Pro y Marca Blanca</li>
+              <li>Calificación híbrida presencial (hojas OMR) y pruebas digitales en aula</li>
+              <li>Reportes psicométricos exportables en PDF para consejos académicos</li>
+            </ul>
+          </div>
+          <div>
+            <a href="https://ndss-calificador.pages.dev/colegios.html" class="btn btn-primary">Explorar convenios institucionales →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: DIAGNÓSTICO EN 15 SEGUNDOS -->
+  <section id="diagnostico" style="padding-top:12px;">
+    <div class="wrap">
+      <div class="diag-box" data-reveal>
+        <span class="sec-tag" style="color:var(--sky-bright);">Orientación rápida</span>
+        <h2 style="margin:0 0 8px; font-size:clamp(24px, 3vw, 33px); color:#FFFFFF;">¿Qué ruta corresponde a tu necesidad actual?</h2>
+        <p style="margin:0; color:#CBD5E1; font-size:15.5px;">Selecciona tu perfil para ver el punto de entrada recomendado:</p>
+        <div class="diag-opts">
+          <button type="button" class="diag-btn" onclick="selDiag('est', this)">
+            <strong>Estudiante o Acudiente</strong>
+            <span>Busco preparación rigurosa para Saber 11 con laboratorios, simulacros y mentoría.</span>
+          </button>
+          <button type="button" class="diag-btn" onclick="selDiag('col', this)">
+            <strong>Directivo o Institución</strong>
+            <span>Necesitamos evaluar grados 8.°–11.°, analizar competencias y hacer seguimiento PMI.</span>
+          </button>
+          <button type="button" class="diag-btn" onclick="selDiag('men', this)">
+            <strong>Docente o Mentor vinculado</strong>
+            <span>Ya cuento con acceso autorizado y requiero ingresar a mi entorno de gestión y clase.</span>
+          </button>
+        </div>
+        <div id="diagResult" class="diag-res hidden" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: FAQ -->
+  <section id="preguntas">
+    <div class="wrap" style="max-width:860px;">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">Preguntas frecuentes</span>
+        <h2>Detalles operativos y técnicos</h2>
+      </div>
+      <div data-reveal>
+        <details class="faq" open>
+          <summary>¿Qué diferencia a NDSS Academia de un PreICFES convencional?</summary>
+          <p>En lugar de exposición pasiva o memorización de atajos, cada unidad combina simulación interactiva de variables, pausas breves de escritura en libreta física y retroalimentación socrática que identifica el error conceptual detrás de cada distractor.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Funciona en celulares sin requerir equipos costosos?</summary>
+          <p>Sí. Tanto los laboratorios interactivos como el campus operan en formato web progresivo (PWA) ligero desde cualquier celular Android, iPhone, tableta o computador estándar.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Cómo funciona la implementación en colegios?</summary>
+          <p>Se habilita un entorno aislado para la institución con perfiles diferenciados para directivos, jefes de área y docentes, integrando calificación presencial/digital y reportes por competencia listos para el seguimiento del PMI.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Cómo protegen los datos de estudiantes y menores de edad?</summary>
+          <p>Operamos bajo la Ley 1581 de 2012 (Habeas Data en Colombia), con autorización previa del acudiente, acceso verificado sin contraseñas débiles y aislamiento estricto de datos por rol e institución.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <strong style="color:#FFFFFF; font-size:15.5px;">NDSS Academia · Nova Digital Studio Systems</strong>
+      <div style="margin-top:4px; font-size:13.5px;">Soberanía Cognitiva · Colombia y Latinoamérica</div>
+    </div>
+    <div class="foot-links">
+      <a href="./politica-datos-ndss.pdf" target="_blank" rel="noopener">Política de Datos (Ley 1581)</a>
+      <a href="https://ndss-calificador.pages.dev/">Ingresar al Campus</a>
+      <a href="https://ndss-calificador.pages.dev/inscripcion.html">Inscripciones</a>
+      <a href="https://ndss-calificador.pages.dev/colegios.html">Colegios</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ===== 1. REVEAL PROGRESIVO + BARRA DE PROGRESO =====
+  document.documentElement.classList.add("js-ready");
+  const reveals = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  const scrollBar = document.getElementById("scrollBar");
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0 && scrollBar) scrollBar.style.width = `${Math.min(100, (window.scrollY / h) * 100)}%`;
+  }, { passive: true });
+
+  // ===== 2. CANVAS AMBIENTAL DEL HERO (REACTIVO Y LIGERO) =====
+  const heroCanvas = document.getElementById("heroCanvas");
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroCanvas && !reducedMotion) {
+    const hCtx = heroCanvas.getContext("2d");
+    let w = 0, h = 0;
+    const pointer = { x: -999, y: -999 };
+    const nodes = [];
+
+    function resizeHero() {
+      const rect = heroCanvas.parentElement.getBoundingClientRect();
+      w = heroCanvas.width = Math.max(320, Math.floor(rect.width));
+      h = heroCanvas.height = Math.max(320, Math.floor(rect.height));
+      if (nodes.length === 0) {
+        const count = w < 640 ? 24 : 44;
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.34,
+            vy: (Math.random() - 0.5) * 0.34,
+            r: 1.4 + Math.random() * 1.8
+          });
+        }
+      }
+    }
+    resizeHero();
+    window.addEventListener("resize", resizeHero, { passive: true });
+
+    const heroEl = heroCanvas.parentElement;
+    heroEl.addEventListener("pointermove", (e) => {
+      const rect = heroEl.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    }, { passive: true });
+    heroEl.addEventListener("pointerleave", () => { pointer.x = -999; pointer.y = -999; });
+
+    function tickHero() {
+      hCtx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x, dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            hCtx.beginPath();
+            hCtx.moveTo(n.x, n.y);
+            hCtx.lineTo(m.x, m.y);
+            hCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 135) * 0.16})`;
+            hCtx.lineWidth = 1;
+            hCtx.stroke();
+          }
+        }
+
+        const pDist = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+        if (pDist < 170) {
+          hCtx.beginPath();
+          hCtx.moveTo(n.x, n.y);
+          hCtx.lineTo(pointer.x, pointer.y);
+          hCtx.strokeStyle = `rgba(52, 211, 153, ${(1 - pDist / 170) * 0.28})`;
+          hCtx.lineWidth = 1.1;
+          hCtx.stroke();
+        }
+
+        hCtx.beginPath();
+        hCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        hCtx.fillStyle = pDist < 140 ? "rgba(52, 211, 153, 0.78)" : "rgba(186, 230, 253, 0.45)";
+        hCtx.fill();
+      }
+      requestAnimationFrame(tickHero);
+    }
+    requestAnimationFrame(tickHero);
+  }
+
+  // ===== 3. LABORATORIO DE MUESTRA (URNA + SPARKLINE DE CONVERGENCIA + RETO SOCRÁTICO) =====
+  let blue = 4, red = 6, totDraws = 0, blueDraws = 0;
+  let convHistory = [];
+  let flashColor = null;
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { const t = b; b = a % b; a = t; }
+    return a || 1;
+  }
+  function frac(n, d) {
+    const g = gcd(n, d);
+    return `${n / g}/${d / g}`;
+  }
+
+  function drawDemoUrn() {
+    const cv = document.getElementById("demoCanvas");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.save();
+
+    // Contenedor de vidrio estilizado
+    ctx.beginPath();
+    ctx.moveTo(158, 16);
+    ctx.lineTo(282, 16);
+    ctx.lineTo(282, 34);
+    ctx.quadraticCurveTo(338, 54, 338, 108);
+    ctx.quadraticCurveTo(338, 180, 276, 180);
+    ctx.lineTo(164, 180);
+    ctx.quadraticCurveTo(102, 180, 102, 108);
+    ctx.quadraticCurveTo(102, 54, 158, 34);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = flashColor || "#CBD5E1";
+    ctx.stroke();
+
+    // Esferas dentro de la urna
+    const balls = [];
+    for (let i = 0; i < blue; i++) balls.push("#0284C7");
+    for (let i = 0; i < red; i++) balls.push("#E11D48");
+    balls.forEach((col, idx) => {
+      const c = idx % 6;
+      const r = Math.floor(idx / 6);
+      const x = 148 + c * 28 + (r % 2 ? 10 : 0);
+      const y = 160 - r * 26;
+      ctx.beginPath();
+      ctx.arc(x, y, 12, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x - 4, y - 4, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawSparkline() {
+    const cv = document.getElementById("convCanvas");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const theo = blue / (blue + red);
+    const yTheo = H - 8 - theo * (H - 16);
+
+    // Línea teórica punteada
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(0, yTheo);
+    ctx.lineTo(W, yTheo);
+    ctx.strokeStyle = "#0284C7";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    if (convHistory.length === 0) {
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "12px Inter, sans-serif";
+      ctx.fillText("Ejecuta ensayos para observar la trayectoria empírica", 10, H / 2 + 4);
+      return;
+    }
+
+    ctx.beginPath();
+    convHistory.forEach((val, idx) => {
+      const x = convHistory.length === 1 ? W : (idx / (convHistory.length - 1)) * (W - 8) + 4;
+      const y = H - 8 - val * (H - 16);
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = "#059669";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    const last = convHistory[convHistory.length - 1];
+    const lx = W - 4;
+    const ly = H - 8 - last * (H - 16);
+    ctx.beginPath();
+    ctx.arc(lx, ly, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#059669";
+    ctx.fill();
+  }
+
+  function renderDemoQuiz() {
+    const t = blue + red;
+    const ans = frac(blue * (blue - 1), t * (t - 1));
+    const trapReemp = frac(blue * blue, t * t);
+    const trapUna = frac(blue, t);
+    const trapSuma = frac(Math.min(t * (t - 1), blue + (blue - 1)), t * (t - 1));
+    const uniqueOpts = Array.from(new Set([ans, trapReemp, trapUna, trapSuma]));
+    while (uniqueOpts.length < 4) uniqueOpts.push(`${uniqueOpts.length + 1}/${t}`);
+
+    // Rotación determinista para que la clave no caiga siempre en la opción A
+    const shift = (blue * 3 + red) % uniqueOpts.length;
+    const opts = uniqueOpts.slice(shift).concat(uniqueOpts.slice(0, shift));
+
+    const keys = ["A", "B", "C", "D"];
+    window.__demoAns = ans;
+    window.__demoTrap = trapReemp;
+    document.getElementById("demoQuizOpts").innerHTML = opts.map((o, i) => `
+      <button type="button" class="s-opt" onclick="checkDemoQuiz('${o}')">
+        <strong class="mono" style="width:24px; color:var(--sky);">${keys[i]}.</strong>
+        <span class="mono">${o}</span>
+      </button>
+    `).join("");
+    document.getElementById("demoQuizFb").className = "hidden";
+  }
+
+  function renderDemo() {
+    const t = blue + red;
+    const p = t ? (blue / t) * 100 : 0;
+    document.getElementById("lblBlue").textContent = blue;
+    document.getElementById("lblRed").textContent = red;
+    document.getElementById("lblTeo").textContent = `${p.toFixed(1)}% (${frac(blue, t)})`;
+    document.getElementById("barTeo").style.width = `${p.toFixed(1)}%`;
+    document.getElementById("demoStatus").textContent = `n = ${totDraws} ensayos`;
+
+    if (totDraws > 0) {
+      const pe = (blueDraws / totDraws) * 100;
+      const diff = Math.abs(pe - p);
+      document.getElementById("lblExp").textContent = `${pe.toFixed(1)}% (${blueDraws}/${totDraws})`;
+      document.getElementById("barExp").style.width = `${pe.toFixed(1)}%`;
+      document.getElementById("lblDelta").textContent = `|Δ| = ${diff.toFixed(1)} pp`;
+    } else {
+      document.getElementById("lblExp").textContent = "—";
+      document.getElementById("barExp").style.width = "0%";
+      document.getElementById("lblDelta").textContent = "|Δ| —";
+    }
+    document.getElementById("qBlue").textContent = blue;
+    document.getElementById("qRed").textContent = red;
+    drawDemoUrn();
+    drawSparkline();
+  }
+
+  window.checkDemoQuiz = (val) => {
+    const ok = val === window.__demoAns;
+    const t = blue + red;
+    document.querySelectorAll("#demoQuizOpts .s-opt").forEach((b) => {
+      b.disabled = true;
+      const v = b.querySelector("span")?.textContent;
+      if (v === window.__demoAns) b.classList.add("ok");
+      else if (v === val && !ok) b.classList.add("bad");
+    });
+    const fb = document.getElementById("demoQuizFb");
+    fb.className = `s-fb ${ok ? "" : "bad"}`;
+    fb.innerHTML = ok
+      ? `<strong>Correcto.</strong> Al extraer sin devolución, el espacio muestral cambia en la segunda extracción: (${blue}/${t}) × (${blue - 1}/${t - 1}) = <strong>${window.__demoAns}</strong>.`
+      : `<strong>Revisa el supuesto:</strong> ${val === window.__demoTrap ? "ese valor corresponde a extracciones independientes (con devolución)." : "sin devolución se reducen en 1 tanto los casos favorables como los totales."} El producto correcto es (${blue}/${t}) × (${blue - 1}/${t - 1}) = <strong>${window.__demoAns}</strong>.`;
+  };
+
+  window.adjDemo = (col, d) => {
+    if (col === "blue") {
+      const n = blue + d;
+      if (n < 2 || n > 10 || n + red > 16) return;
+      blue = n;
+    } else {
+      const n = red + d;
+      if (n < 1 || n > 10 || blue + n > 16) return;
+      red = n;
+    }
+    totDraws = 0; blueDraws = 0; convHistory = [];
+    renderDemo();
+    renderDemoQuiz();
+  };
+
+  window.simularDemo = (n) => {
+    const t = blue + red;
+    const step = Math.max(1, Math.floor(n / 12));
+    for (let i = 1; i <= n; i++) {
+      const isBlue = Math.floor(Math.random() * t) < blue;
+      if (isBlue) blueDraws++;
+      totDraws++;
+      if (i % step === 0 || i === n) {
+        convHistory.push(blueDraws / totDraws);
+        if (convHistory.length > 80) convHistory.shift();
+      }
+    }
+    flashColor = "#0284C7";
+    renderDemo();
+    setTimeout(() => { flashColor = null; drawDemoUrn(); }, 220);
+  };
+
+  window.resetDemo = () => {
+    totDraws = 0; blueDraws = 0; convHistory = [];
+    renderDemo();
+  };
+
+  // ===== 4. EXPLORADOR DE ARQUITECTURA =====
+  window.selArch = (key, btn) => {
+    document.querySelectorAll(".arch-tab").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    if (btn) {
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+    }
+    ["sim", "lib", "psi"].forEach((k) => {
+      document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== key);
+    });
+  };
+
+  window.setPsiView = (mode, btn) => {
+    btn.parentElement.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const data = mode === "b2c"
+      ? { v1: 78, v2: 64, v3: 59, note: "Foco sugerido: reforzar justificación de condiciones de dependencia en sesiones de mentoría." }
+      : { v1: 71, v2: 58, v3: 52, note: "Foco institucional (Grado 11.°): priorizar talleres de argumentación y lectura de gráficos en el PMI del periodo." };
+    document.getElementById("psiVal1").textContent = `${data.v1}%`;
+    document.getElementById("psiVal2").textContent = `${data.v2}%`;
+    document.getElementById("psiVal3").textContent = `${data.v3}%`;
+    document.getElementById("psiBar1").style.width = `${data.v1}%`;
+    document.getElementById("psiBar2").style.width = `${data.v2}%`;
+    document.getElementById("psiBar3").style.width = `${data.v3}%`;
+    document.getElementById("psiNote").textContent = data.note;
+  };
+
+  // ===== 5. DIAGNÓSTICO 15 SEGUNDOS =====
+  const DIAG_DATA = {
+    est: {
+      title: "Ruta sugerida: Preparación Saber 11 y Mentoría (B2C)",
+      desc: "Incluye acceso a laboratorios interactivos HTML5, sesiones en vivo con mentor, videoteca de repaso y simulacros con seguimiento por competencia.",
+      ctaTxt: "Ver planes e inscripción →",
+      ctaHref: "https://ndss-calificador.pages.dev/inscripcion.html"
+    },
+    col: {
+      title: "Ruta sugerida: Convenio Institucional y PMI (B2B)",
+      desc: "Evaluación diagnóstica y periódica para grados 8.° a 11.°, calificación híbrida presencial/digital y reportes directivos para consejos académicos.",
+      ctaTxt: "Explorar propuesta para colegios →",
+      ctaHref: "https://ndss-calificador.pages.dev/colegios.html"
+    },
+    men: {
+      title: "Ruta sugerida: Acceso a Cabina del Mentor",
+      desc: "Ingresa con tu cuenta institucional autorizada para operar sesiones sincrónicas, seguimiento de grupos y guías de diagnóstico socrático.",
+      ctaTxt: "Ingresar a NDSS Mentor →",
+      ctaHref: "https://ndss-calificador.pages.dev/mentor.html"
+    }
+  };
+
+  window.selDiag = (key, btn) => {
+    document.querySelectorAll(".diag-btn").forEach((b) => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const d = DIAG_DATA[key];
+    const box = document.getElementById("diagResult");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <strong style="font-size:18px; color:var(--navy-900); display:block; margin-bottom:6px;">${d.title}</strong>
+      <p style="margin:0 0 16px; font-size:15px; color:var(--text);">${d.desc}</p>
+      <a href="${d.ctaHref}" class="btn btn-sky">${d.ctaTxt}</a>
+    `;
+  };
+
+  // Inicialización del laboratorio de muestra
+  renderDemo();
+  renderDemoQuiz();
+})();
+</script>
+</body>
+</html>
