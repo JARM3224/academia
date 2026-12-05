@@ -1135,6 +1135,32 @@
     .note-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
     .note-card h3 { margin: 8px 0 8px; font-size: 17.5px; color: var(--navy-900); line-height: 1.32; }
     .note-card p { margin: 0 0 14px; font-size: 14.5px; color: var(--text); line-height: 1.58; }
+
+    /* Evita que el header fijo tape títulos al navegar por anclas */
+    section[id], article[id] { scroll-margin-top: 86px; }
+
+    /* Modal limpio para ampliar notas técnicas */
+    .ndss-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(7, 17, 31, 0.72);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .ndss-modal {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 22px;
+      max-width: 580px;
+      width: 100%;
+      padding: 26px 28px;
+      box-shadow: 0 28px 64px rgba(7, 17, 31, 0.35);
+      border: 1px solid var(--border);
+      animation: fadeSlide 0.22s ease;
+    }
   </style>
 </head>
 <body>
@@ -1602,7 +1628,7 @@
           </div>
           <div style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
             <span>Fase 02 · Explora</span>
-            <button type="button" class="btn" style="padding:6px 11px; font-size:12px;" onclick="copySectionUrl('nota-ilusion', this)">Copiar enlace</button>
+            <button type="button" class="btn" style="padding:6px 12px; font-size:12.5px;" onclick="openNoteModal('ilusion')">Leer ejemplo →</button>
           </div>
         </article>
         <article id="nota-libreta" class="note-card spotlight">
@@ -1613,7 +1639,7 @@
           </div>
           <div style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
             <span>Fase 03 · Reflexiona</span>
-            <button type="button" class="btn" style="padding:6px 11px; font-size:12px;" onclick="copySectionUrl('nota-libreta', this)">Copiar enlace</button>
+            <button type="button" class="btn" style="padding:6px 12px; font-size:12.5px;" onclick="openNoteModal('libreta')">Leer ejemplo →</button>
           </div>
         </article>
         <article id="nota-psicometria" class="note-card spotlight">
@@ -1624,7 +1650,7 @@
           </div>
           <div style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;">
             <span>Fase 04 · Valida</span>
-            <button type="button" class="btn" style="padding:6px 11px; font-size:12px;" onclick="copySectionUrl('nota-psicometria', this)">Copiar enlace</button>
+            <button type="button" class="btn" style="padding:6px 12px; font-size:12.5px;" onclick="openNoteModal('psicometria')">Leer ejemplo →</button>
           </div>
         </article>
       </div>
@@ -1685,6 +1711,22 @@
     </div>
   </div>
 </footer>
+
+<div id="noteModalBg" class="ndss-modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" onclick="if(event.target===this)closeNoteModal()">
+  <div class="ndss-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+      <span id="noteModalTag" class="mono" style="font-size:11.5px; font-weight:700; color:var(--sky);"></span>
+      <button type="button" class="btn" style="padding:5px 10px; font-size:13px;" onclick="closeNoteModal()" aria-label="Cerrar">✕</button>
+    </div>
+    <h3 id="noteModalTitle" style="margin:0 0 12px; font-size:21px; color:var(--navy-900); line-height:1.28;"></h3>
+    <p id="noteModalBody" style="margin:0 0 14px; font-size:15px; color:var(--text); line-height:1.62;"></p>
+    <div id="noteModalEx" style="background:#F8FAFC; border:1px solid var(--border); border-left:4px solid var(--sky); border-radius:12px; padding:14px; font-size:14px; color:var(--ink); margin-bottom:18px;"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a id="noteModalCta" href="#demo" class="btn btn-sky" onclick="closeNoteModal()"></a>
+      <button type="button" class="btn" onclick="closeNoteModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -2134,18 +2176,53 @@
     `;
   };
 
-  window.copySectionUrl = (id, btn) => {
-    const url = `${window.location.origin}/#${id}`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => {
-        if (btn) {
-          const prev = btn.textContent;
-          btn.textContent = "Enlace copiado";
-          setTimeout(() => { btn.textContent = prev; }, 1800);
-        }
-      }).catch(() => {});
+  const NOTES_DETAIL = {
+    ilusion: {
+      tag: "NOTA 01 · DIDÁCTICA · FASE EXPLORA",
+      title: "Por qué ver clases grabadas genera ilusión de competencia",
+      body: "Cuando un estudiante observa a un profesor resolver un ejercicio paso a paso, su cerebro reconoce la lógica y asume que ya domina el tema. Al enfrentarse solo al examen sin guía, ese reconocimiento pasivo desaparece.",
+      ex: "<strong>Ejemplo en NDSS:</strong> Antes de mostrar la fórmula de probabilidad condicionada, el estudiante ajusta manualmente el número de esferas azules y coral en la urna y observa cuándo la curva experimental diverge si no se devuelve la primera esfera.",
+      ctaTxt: "Probar ahora en el simulador →",
+      ctaHref: "#demo"
+    },
+    libreta: {
+      tag: "NOTA 02 · COGNICIÓN · FASE REFLEXIONA",
+      title: "El papel de la libreta física en la era de la simulación",
+      body: "La simulación acelera la intuición visual, pero la escritura manual consolida la memoria procedimental y evita respuestas impulsivas bajo presión de tiempo.",
+      ex: "<strong>Ejemplo en NDSS:</strong> En la estación 3 de cada laboratorio, el entorno digital propone un reto de 2 minutos para trazar en cuaderno el diagrama de árbol o los ejes del problema antes de validar el resultado.",
+      ctaTxt: "Ver arquitectura de 4 fases →",
+      ctaHref: "#arquitectura"
+    },
+    psicometria: {
+      tag: "NOTA 03 · PSICOMETRÍA · FASE VALIDA",
+      title: "Cada distractor bien diseñado revela un modelo mental",
+      body: "Una prueba de calidad no pone opciones incorrectas al azar: cada distractor representa un error específico de razonamiento. Identificar cuál eligió el estudiante permite corregir la causa raíz.",
+      ex: "<strong>Ejemplo en NDSS:</strong> En el reto socrático de arriba, si alguien elige (4/10)×(4/10), el sistema detecta que asumió reemplazo y le explica exactamente por qué cambia el denominador.",
+      ctaTxt: "Explorar Centro Oficial ICFES 2027 →",
+      ctaHref: "/icfes-2027"
     }
   };
+
+  window.openNoteModal = (key) => {
+    const d = NOTES_DETAIL[key];
+    if (!d) return;
+    document.getElementById("noteModalTag").textContent = d.tag;
+    document.getElementById("noteModalTitle").textContent = d.title;
+    document.getElementById("noteModalBody").textContent = d.body;
+    document.getElementById("noteModalEx").innerHTML = d.ex;
+    const cta = document.getElementById("noteModalCta");
+    cta.textContent = d.ctaTxt;
+    cta.href = d.ctaHref;
+    document.getElementById("noteModalBg").classList.remove("hidden");
+  };
+
+  window.closeNoteModal = () => {
+    document.getElementById("noteModalBg").classList.add("hidden");
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") window.closeNoteModal();
+  });
 
   document.querySelectorAll(".spotlight").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
