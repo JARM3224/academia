@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Centro Oficial ICFES 2027 · NDSS Academia | Calendario A y B, Colegios y Familias</title>
+  <meta name="description" content="Fechas oficiales ICFES Saber 11 y Pre Saber 2027 (Calendario A y B). Planificador de simulacros B2B para rectores y descarga de calendario .ics + matrícula B2C con Práctica Libre." />
+  <meta name="author" content="NDSS Academia — Nova Digital Studio Systems" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#050B1C" />
+  <link rel="canonical" href="https://academia.ndss.workers.dev/icfes-2027" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- OpenGraph / WhatsApp / LinkedIn / Reels -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="NDSS Academia · Centro Oficial ICFES 2027" />
+  <meta property="og:title" content="Centro Oficial ICFES 2027 · NDSS Academia" />
+  <meta property="og:description" content="Planificador B2B de simulacros 2027 para colegios y fechas oficiales Calendario A y B con descarga .ics para familias." />
+  <meta property="og:url" content="https://academia.ndss.workers.dev/icfes-2027" />
+  <meta property="og:image" content="https://academia.ndss.workers.dev/hero-ndss.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- GEO / Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Centro Oficial ICFES 2027 · NDSS",
+        "url": "https://academia.ndss.workers.dev/icfes-2027",
+        "description": "Centro operativo con el calendario oficial ICFES Saber 11 y Pre Saber 2027 (Calendario B: 18 abr 2027, Calendario A: 22 ago 2027), planificador institucional B2B y acceso a matrícula NDSS.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "NDSS Academia",
+          "url": "https://academia.ndss.workers.dev/"
+        }
+      },
+      {
+        "@type": "Event",
+        "name": "Examen ICFES Saber 11 / Pre Saber 2027 — Calendario B",
+        "startDate": "2027-04-18",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": { "@type": "Country", "name": "Colombia" },
+        "organizer": { "@type": "Organization", "name": "ICFES", "url": "https://www.icfes.gov.co/" }
+      },
+      {
+        "@type": "Event",
+        "name": "Examen ICFES Saber 11 / Pre Saber 2027 — Calendario A",
+        "startDate": "2027-08-22",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": { "@type": "Country", "name": "Colombia" },
+        "organizer": { "@type": "Organization", "name": "ICFES", "url": "https://www.icfes.gov.co/" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #050B1C;
+      --bg-mid: #081028;
+      --card: #0B1530;
+      --card-elev: #101E42;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-cyan: rgba(56, 232, 255, 0.42);
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --white: #FFFFFF;
+      --cyan: #38E8FF;
+      --cyan-dim: rgba(56, 232, 255, 0.12);
+      --emerald: #34D399;
+      --emerald-dim: rgba(52, 211, 153, 0.14);
+      --amber: #FBBF24;
+      --amber-dim: rgba(251, 191, 36, 0.13);
+      --radius: 18px;
+      --radius-lg: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 232, 255, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(52, 211, 153, 0.08), transparent 35%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Outfit", "Inter", sans-serif;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin: 0;
+    }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 11, 28, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .brand strong { display: block; font-size: 15.5px; color: var(--white); line-height: 1.15; }
+    .brand span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .verified-badge i {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: block;
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* Hero header */
+    .hero-head {
+      padding: 38px 0 24px;
+      text-align: center;
+    }
+    .hero-head h1 {
+      font-size: clamp(28px, 4.8vw, 46px);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero-head h1 span { color: var(--cyan); }
+    .hero-head p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* 2 Puertas (Tabs principales) */
+    .doors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 22px 0 26px;
+    }
+    @media (max-width: 700px) { .doors-grid { grid-template-columns: 1fr; } }
+
+    .door-tab {
+      appearance: none;
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .door-tab:hover {
+      border-color: rgba(56, 232, 255, 0.38);
+      background: var(--card-elev);
+      transform: translateY(-2px);
+    }
+    .door-tab.active {
+      background: linear-gradient(155deg, rgba(16, 30, 66, 0.96), rgba(11, 21, 48, 0.98));
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(56, 232, 255, 0.2), 0 18px 42px rgba(0, 0, 0, 0.38);
+    }
+    .door-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 5px;
+    }
+    .door-tab strong {
+      display: block;
+      font-family: "Outfit", sans-serif;
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .door-tab span.sub {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Panel contenedor */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
+      animation: fadeIn 0.25s ease;
+    }
+    @media (max-width: 640px) { .panel { padding: 18px; } }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .panel-head h2 { font-size: clamp(22px, 3vw, 28px); margin-bottom: 4px; }
+    .panel-head p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    /* Countdown Pill */
+    .countdown-box {
+      background: var(--card-elev);
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      padding: 12px 16px;
+      min-width: 220px;
+      text-align: right;
+    }
+    @media (max-width: 640px) { .countdown-box { width: 100%; text-align: left; } }
+    .countdown-box span.lbl {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .countdown-box strong {
+      display: block;
+      font-size: 20px;
+      color: var(--white);
+      margin-top: 2px;
+    }
+    .countdown-box small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 760px) { .controls-grid { grid-template-columns: 1fr; } }
+
+    .ctrl-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .seg-btn {
+      appearance: none;
+      background: var(--bg-mid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .seg-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .seg-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--white);
+    }
+    .seg-btn.active small { color: var(--cyan); }
+
+    .chips-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-btn {
+      appearance: none;
+      background: var(--bg-mid);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #050B1C;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-mid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .text-input:focus { border-color: var(--cyan); }
+    .text-input::placeholder { color: #64748B; }
+
+    /* Hitos B2B */
+    .hitos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    @media (max-width: 820px) { .hitos-grid { grid-template-columns: 1fr; } }
+    .hito-card {
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .hito-card .h-step {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hito-card h3 { font-size: 16.5px; margin-bottom: 5px; }
+    .hito-card .h-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .hito-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Alert & Dates B2C */
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #FEF3C7;
+    }
+    .alert-banner strong { color: var(--amber); }
+
+    .dates-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) { .dates-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .dates-list { grid-template-columns: 1fr; } }
+
+    .date-card {
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .date-card.exam {
+      background: linear-gradient(160deg, rgba(56, 232, 255, 0.16), rgba(16, 30, 66, 0.96));
+      border-color: var(--cyan);
+    }
+    .date-card span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .date-card.exam span { color: var(--cyan); font-weight: 700; }
+    .date-card strong { display: block; font-size: 15px; color: var(--white); line-height: 1.35; }
+    .date-card em {
+      display: inline-block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+    }
+
+    /* Conversion Box B2C */
+    .conv-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(16, 30, 66, 0.92), rgba(5, 11, 28, 0.96));
+      border: 1px solid var(--border-cyan);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .conv-box h3 { font-size: 19px; margin-bottom: 6px; }
+    .conv-box p { margin: 0 0 16px; font-size: 14.5px; color: var(--text); max-width: 760px; }
+
+    /* Buttons */
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-elev);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 19px;
+      border-radius: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover { background: #162856; transform: translateY(-1px); }
+    .btn-cyan {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #050B1C;
+      box-shadow: 0 10px 26px rgba(56, 232, 255, 0.25);
+    }
+    .btn-cyan:hover { background: #67EEFF; border-color: #67EEFF; }
+    .btn-wa {
+      background: #10B981;
+      border-color: #10B981;
+      color: #042F2E;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.24);
+    }
+    .btn-wa:hover { background: #34D399; border-color: #34D399; }
+    .btn-outline-cyan {
+      background: transparent;
+      border-color: var(--border-cyan);
+      color: var(--cyan);
+    }
+    .btn-outline-cyan:hover { background: var(--cyan-dim); }
+    @media (max-width: 560px) {
+      .cta-row .btn { width: 100%; }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 38px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .foot-flex {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .foot-links a { text-decoration: none; color: var(--text); }
+    .foot-links a:hover { color: var(--cyan); }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="/" class="brand">
+      <img src="/logo-ndss.png" alt="Logo NDSS Academia" />
+      <div>
+        <strong>NDSS Academia</strong>
+        <span>Centro Oficial ICFES 2027</span>
+      </div>
+    </a>
+    <a href="https://www.icfes.gov.co/icfes-publica-calendario-de-pruebas-de-estado-para-2027/" target="_blank" rel="noopener noreferrer" class="verified-badge">
+      <i aria-hidden="true"></i>
+      Calendario Oficial ICFES 2027 Verificado
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero-head">
+    <h1>Centro Oficial <span>ICFES 2027</span> · NDSS</h1>
+    <p>Fechas oficiales publicadas por el ICFES para Saber 11 y Pre Saber 2027. Elige tu perfil para planificar la ruta institucional de tu colegio o descargar el calendario y activar tu preparación.</p>
+  </div>
+
+  <!-- SELECTOR DE 2 PUERTAS -->
+  <div class="doors-grid" role="tablist" aria-label="Seleccionar perfil B2B o B2C">
+    <button type="button" id="tabB2B" class="door-tab active" role="tab" aria-selected="true" onclick="selectDoor('b2b')">
+      <span class="door-kicker">Puerta 1 · Instituciones B2B</span>
+      <strong>Rectores y Coordinadores</strong>
+      <span class="sub">Planificador de ruta de simulacros 2027 (9.°, 10.° y 11.°) con propuesta directa por WhatsApp.</span>
+    </button>
+    <button type="button" id="tabB2C" class="door-tab" role="tab" aria-selected="false" onclick="selectDoor('b2c')">
+      <span class="door-kicker">Puerta 2 · Familias y Estudiantes B2C</span>
+      <strong>Fechas Oficiales 2027 y Matrícula</strong>
+      <span class="sub">Consulta las 5 fechas oficiales, descárgalas a tu calendario (.ics) y activa tu Práctica Libre.</span>
+    </button>
+  </div>
+
+  <!-- PUERTA 1: INSTITUCIONES B2B -->
+  <section id="doorB2B" class="panel" role="tabpanel" aria-labelledby="tabB2B">
+    <div class="panel-head">
+      <div>
+        <h2>Planificador de Ruta de Simulacros 2027</h2>
+        <p>Ajusta el calendario oficial y los grados de tu institución para proyectar los 3 hitos recomendados.</p>
+      </div>
+      <div class="countdown-box">
+        <span class="lbl">Cuenta regresiva oficial</span>
+        <strong id="b2bCountdown" class="mono">—</strong>
+        <small id="b2bExamDateLbl">Domingo 18 de abril de 2027</small>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="ctrl-group">
+        <label>1. Calendario oficial de aplicación</label>
+        <div class="seg-toggle">
+          <button type="button" class="seg-btn active" data-cal="B" onclick="setB2BCal('B', this)">
+            Calendario B
+            <small>Examen: Dom 18 abr 2027</small>
+          </button>
+          <button type="button" class="seg-btn" data-cal="A" onclick="setB2BCal('A', this)">
+            Calendario A
+            <small>Examen: Dom 22 ago 2027</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label>2. Grados a evaluar (Nova Saber™ + Al Saber 11)</label>
+        <div class="chips-row" role="group" aria-label="Grados institucionales">
+          <button type="button" class="chip-btn active" data-grade="9.°" onclick="toggleGrade('9.°', this)">9.° (Nova Saber™)</button>
+          <button type="button" class="chip-btn active" data-grade="10.°" onclick="toggleGrade('10.°', this)">10.° (Nova Saber™)</button>
+          <button type="button" class="chip-btn active" data-grade="11.°" onclick="toggleGrade('11.°', this)">11.° (Al Saber 11)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl-group" style="max-width:520px;">
+      <label for="schoolNameInput">3. Nombre del colegio (opcional)</label>
+      <input id="schoolNameInput" type="text" class="text-input" placeholder="Ej. Colegio San Mateo / Institución Educativa..." oninput="updateB2B()" />
+    </div>
+
+    <div class="hitos-grid" id="b2bHitos"></div>
+
+    <div class="cta-row">
+      <a id="btnB2BWa" href="https://wa.me/573133741406" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+        Solicitar propuesta institucional 2027 por WhatsApp
+      </a>
+      <a href="/" class="btn">← Volver al inicio de NDSS Academia</a>
+    </div>
+  </section>
+
+  <!-- PUERTA 2: FAMILIAS Y ESTUDIANTES B2C -->
+  <section id="doorB2C" class="panel hidden" role="tabpanel" aria-labelledby="tabB2C">
+    <div class="panel-head">
+      <div>
+        <h2>Fechas Oficiales 2027 y Matrícula</h2>
+        <p>Selecciona tu calendario para ver las fechas exactas del ICFES y guardarlas en tu celular o computador.</p>
+      </div>
+      <div class="countdown-box">
+        <span class="lbl">Tiempo restante al examen</span>
+        <strong id="b2cCountdown" class="mono">—</strong>
+        <small id="b2cExamDateLbl">Domingo 18 de abril de 2027</small>
+      </div>
+    </div>
+
+    <div class="ctrl-group" style="max-width:520px; margin-bottom:18px;">
+      <label>Elige tu calendario Saber 11 / Pre Saber</label>
+      <div class="seg-toggle">
+        <button type="button" class="seg-btn active" data-cal="B" onclick="setB2CCal('B', this)">
+          Calendario B
+          <small>Examen: Dom 18 abr 2027</small>
+        </button>
+        <button type="button" class="seg-btn" data-cal="A" onclick="setB2CCal('A', this)">
+          Calendario A
+          <small>Examen: Dom 22 ago 2027</small>
+        </button>
+      </div>
+    </div>
+
+    <div id="b2cAlert" class="alert-banner" role="status"></div>
+
+    <div id="b2cDatesGrid" class="dates-list"></div>
+
+    <div class="cta-row" style="margin-bottom:8px;">
+      <button type="button" class="btn btn-outline-cyan" onclick="downloadIcs()">
+        📅 Descargar fechas oficiales 2027 a mi calendario (.ics)
+      </button>
+      <a href="/" class="btn">← Volver al inicio de NDSS Academia</a>
+    </div>
+
+    <div class="conv-box">
+      <h3>Activa tu preparación y Práctica Libre tipo ICFES</h3>
+      <p>
+        La <strong>Práctica Libre</strong> por competencias y componentes —con retroalimentación inmediata sobre cada distractor— es un servicio exclusivo dentro de la plataforma para estudiantes matriculados en NDSS.
+      </p>
+      <div class="cta-row">
+        <a href="https://ndss-calificador.pages.dev/inscripcion" class="btn btn-cyan">
+          Matricularme y activar Práctica Libre →
+        </a>
+        <a href="https://ndss-calificador.pages.dev/" class="btn">
+          Ya soy estudiante matriculado · Ingresar al campus
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-flex">
+    <div>
+      <strong style="color:#FFFFFF;">NDSS Academia · Nova Digital Studio Systems</strong>
+      <div>Fuente oficial: <a href="https://www.icfes.gov.co/icfes-publica-calendario-de-pruebas-de-estado-para-2027/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">ICFES Calendario 2027 (publicado 23 nov 2026)</a></div>
+    </div>
+    <div class="foot-links">
+      <a href="/">Inicio</a>
+      <a href="/politica-datos-ndss.pdf" target="_blank" rel="noopener">Política de Datos (Ley 1581)</a>
+      <a href="https://ndss-calificador.pages.dev/inscripcion">Inscripción</a>
+      <a href="https://ndss-calificador.pages.dev/">Campus</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const WA_NUMBER = "573133741406";
+
+  const CAL_DATA = {
+    B: {
+      name: "Calendario B",
+      examISO: "2027-04-18",
+      examLabel: "Domingo 18 de abril de 2027",
+      alertHtml: "<strong>¡Inscripción ordinaria abierta!</strong> Del <strong>1 dic 2026 al 29 ene 2027</strong>. Regístrate antes del cierre ordinario para evitar el recargo de inscripción extraordinaria (1 – 12 feb 2027).",
+      dates: [
+        { label: "Inscripción ordinaria", value: "1 dic 2026 – 29 ene 2027", badge: "¡Abierta!", start: "20261201", end: "20270130", summary: "ICFES 2027 Cal. B: Cierre inscripción ordinaria (29 ene)" },
+        { label: "Inscripción extraordinaria", value: "1 – 12 feb 2027", badge: null, start: "20270201", end: "20270213", summary: "ICFES 2027 Cal. B: Inscripción extraordinaria" },
+        { label: "Citaciones", value: "2 abr 2027", badge: null, start: "20270402", end: "20270403", summary: "ICFES 2027 Cal. B: Publicación de citaciones" },
+        { label: "Fecha del examen", value: "Domingo 18 de abril de 2027", badge: "Día D", exam: true, start: "20270418", end: "20270419", summary: "EXAMEN OFICIAL ICFES Saber 11 / Pre Saber 2027 (Cal. B)" },
+        { label: "Resultados", value: "11 jun 2027", badge: null, start: "20270611", end: "20270612", summary: "ICFES 2027 Cal. B: Publicación de resultados" }
+      ],
+      hitos: [
+        { step: "Hito 1", title: "Diagnóstico Inicial por Competencias", date: "Diciembre 2026 – Enero 2027", desc: "Línea base por área y componente para grados seleccionados; entrega de mapa de brechas al equipo directivo." },
+        { step: "Hito 2", title: "Simulacro Intermedio + Analítica Docente", date: "Febrero 2027", desc: "Evaluación de progreso y lectura de distractores por grupo para ajustar el Plan de Mejoramiento (PMI)." },
+        { step: "Hito 3", title: "Simulacro Final Pre-ICFES", date: "Finales de marzo 2027", desc: "Ensayo integral previo a citaciones (2 abr 2027) con calibración de tiempos y cierre estratégico." }
+      ]
+    },
+    A: {
+      name: "Calendario A",
+      examISO: "2027-08-22",
+      examLabel: "Domingo 22 de agosto de 2027",
+      alertHtml: "<strong>Atención al cierre ordinario:</strong> la inscripción ordinaria será del <strong>15 mar al 30 abr 2027</strong>. Planifica con tiempo para evitar el recargo extraordinario (3 – 21 may 2027).",
+      dates: [
+        { label: "Inscripción ordinaria", value: "15 mar – 30 abr 2027", badge: "Sin recargo", start: "20270315", end: "20270501", summary: "ICFES 2027 Cal. A: Inscripción ordinaria (15 mar - 30 abr)" },
+        { label: "Inscripción extraordinaria", value: "3 – 21 may 2027", badge: null, start: "20270503", end: "20270522", summary: "ICFES 2027 Cal. A: Inscripción extraordinaria" },
+        { label: "Citaciones", value: "6 ago 2027", badge: null, start: "20270806", end: "20270807", summary: "ICFES 2027 Cal. A: Publicación de citaciones" },
+        { label: "Fecha del examen", value: "Domingo 22 de agosto de 2027", badge: "Día D", exam: true, start: "20270822", end: "20270823", summary: "EXAMEN OFICIAL ICFES Saber 11 / Pre Saber 2027 (Cal. A)" },
+        { label: "Resultados", value: "22 oct 2027", badge: null, start: "20271022", end: "20271023", summary: "ICFES 2027 Cal. A: Publicación de resultados" }
+      ],
+      hitos: [
+        { step: "Hito 1", title: "Diagnóstico Inicial por Competencias", date: "Febrero – Marzo 2027", desc: "Evaluación diagnóstica para grados 9.°, 10.° y 11.° con mapa de desempeño por competencia ICFES." },
+        { step: "Hito 2", title: "Simulacro Intermedio + Analítica Docente", date: "Mayo 2027", desc: "Corte de mitad de año con análisis por componente y sesiones focalizadas para docentes y jefes de área." },
+        { step: "Hito 3", title: "Simulacro Final Pre-ICFES", date: "Finales de julio 2027", desc: "Simulacro general antes de citaciones (6 ago 2027) para consolidar ritmo y precisión antes del 22 ago." }
+      ]
+    }
+  };
+
+  let state = {
+    door: "b2b",
+    b2bCal: "B",
+    b2cCal: "B",
+    grades: ["9.°", "10.°", "11.°"]
+  };
+
+  function calcCountdown(isoDate) {
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    const parts = isoDate.split("-").map(Number);
+    const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+    const diffDays = Math.max(0, Math.round((targetUtc - todayUtc) / 86400000));
+    const weeks = Math.floor(diffDays / 7);
+    const days = diffDays % 7;
+    return `${weeks} sem · ${days} días (${diffDays} d)`;
+  }
+
+  window.selectDoor = (door) => {
+    state.door = door;
+    const isB2B = door === "b2b";
+    document.getElementById("tabB2B").classList.toggle("active", isB2B);
+    document.getElementById("tabB2B").setAttribute("aria-selected", String(isB2B));
+    document.getElementById("tabB2C").classList.toggle("active", !isB2B);
+    document.getElementById("tabB2C").setAttribute("aria-selected", String(!isB2B));
+    document.getElementById("doorB2B").classList.toggle("hidden", !isB2B);
+    document.getElementById("doorB2C").classList.toggle("hidden", isB2B);
+  };
+
+  window.setB2BCal = (cal, btn) => {
+    state.b2bCal = cal;
+    btn.parentElement.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    updateB2B();
+  };
+
+  window.toggleGrade = (grade, btn) => {
+    const idx = state.grades.indexOf(grade);
+    if (idx >= 0 && state.grades.length > 1) {
+      state.grades.splice(idx, 1);
+      btn.classList.remove("active");
+    } else if (idx < 0) {
+      state.grades.push(grade);
+      btn.classList.add("active");
+    }
+    const order = ["9.°", "10.°", "11.°"];
+    state.grades.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    updateB2B();
+  };
+
+  window.updateB2B = () => {
+    const data = CAL_DATA[state.b2bCal];
+    document.getElementById("b2bCountdown").textContent = calcCountdown(data.examISO);
+    document.getElementById("b2bExamDateLbl").textContent = data.examLabel;
+
+    document.getElementById("b2bHitos").innerHTML = data.hitos.map((h) => `
+      <article class="hito-card">
+        <span class="h-step mono">${h.step}</span>
+        <h3>${h.title}</h3>
+        <span class="h-date mono">${h.date}</span>
+        <p>${h.desc}</p>
+      </article>
+    `).join("");
+
+    const school = (document.getElementById("schoolNameInput")?.value || "").trim();
+    const gradesTxt = state.grades.join(", ");
+    const msg = [
+      "Hola equipo NDSS, soy directivo/coordinador y quiero solicitar la propuesta institucional 2027.",
+      `• Calendario: ${data.name} (Examen ${data.examLabel})`,
+      `• Grados: ${gradesTxt}`,
+      school ? `• Institución: ${school}` : null
+    ].filter(Boolean).join("\n");
+
+    document.getElementById("btnB2BWa").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  };
+
+  window.setB2CCal = (cal, btn) => {
+    state.b2cCal = cal;
+    btn.parentElement.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    updateB2C();
+  };
+
+  window.updateB2C = () => {
+    const data = CAL_DATA[state.b2cCal];
+    document.getElementById("b2cCountdown").textContent = calcCountdown(data.examISO);
+    document.getElementById("b2cExamDateLbl").textContent = data.examLabel;
+    document.getElementById("b2cAlert").innerHTML = `<span style="font-size:18px; line-height:1;">⏳</span><div>${data.alertHtml}</div>`;
+
+    document.getElementById("b2cDatesGrid").innerHTML = data.dates.map((d) => `
+      <div class="date-card ${d.exam ? "exam" : ""}">
+        <span>${d.label}</span>
+        <strong>${d.value}</strong>
+        ${d.badge ? `<em>${d.badge}</em>` : ""}
+      </div>
+    `).join("");
+  };
+
+  window.downloadIcs = () => {
+    const data = CAL_DATA[state.b2cCal];
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const events = data.dates.map((d, i) => [
+      "BEGIN:VEVENT",
+      `UID:ndss-icfes2027-${state.b2cCal.toLowerCase()}-${i + 1}@academia.ndss.workers.dev`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${d.start}`,
+      `DTEND;VALUE=DATE:${d.end}`,
+      `SUMMARY:${d.summary}`,
+      "DESCRIPTION:Calendario Oficial ICFES 2027 verificado por NDSS Academia (https://academia.ndss.workers.dev/icfes-2027).",
+      "END:VEVENT"
+    ].join("\r\n")).join("\r\n");
+
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//NDSS Academia//Centro Oficial ICFES 2027//ES",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      events,
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ICFES_2027_Calendario_${state.b2cCal}_NDSS.ics`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 100);
+  };
+
+  // Soporte hash opcional (#b2c o #b2b) para enlaces directos de campaña
+  const hash = (window.location.hash || "").toLowerCase();
+  if (hash === "#b2c" || hash === "#familias") selectDoor("b2c");
+  updateB2B();
+  updateB2C();
+})();
+</script>
+</body>
+</html>
