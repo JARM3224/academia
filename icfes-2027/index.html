@@ -542,6 +542,48 @@
     .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
     .foot-links a { text-decoration: none; color: var(--text); }
     .foot-links a:hover { color: var(--cyan); }
+
+    /* School Autocomplete */
+    .school-wrap { position: relative; }
+    .school-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 60;
+      background: #08122B;
+      border: 1px solid var(--border-cyan);
+      border-radius: 14px;
+      max-height: 250px;
+      overflow-y: auto;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .school-opt {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 10px 14px;
+      color: var(--white);
+      font-family: inherit;
+      cursor: pointer;
+      display: block;
+    }
+    .school-opt:last-child { border-bottom: 0; }
+    .school-opt:hover { background: rgba(56, 232, 255, 0.12); }
+    .school-opt strong { display: block; font-size: 13.5px; line-height: 1.35; }
+    .school-opt span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .school-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -621,9 +663,16 @@
       </div>
     </div>
 
-    <div class="ctrl-group" style="max-width:520px;">
-      <label for="schoolNameInput">3. Nombre del colegio (opcional)</label>
-      <input id="schoolNameInput" type="text" class="text-input" placeholder="Ej. Colegio San Mateo / Institución Educativa..." oninput="updateB2B()" />
+    <div class="ctrl-group" style="max-width:560px;">
+      <label for="schoolNameInput">3. Busca y selecciona tu colegio (opcional)</label>
+      <div class="school-wrap">
+        <input id="schoolNameInput" type="text" class="text-input" autocomplete="off" placeholder="Escribe nombre del colegio o municipio (ej. Liceo, Cali, Gimnasio)..." oninput="onSchoolInput()" onfocus="onSchoolInput()" />
+        <div id="schoolDropdown" class="school-dropdown hidden" role="listbox" aria-label="Colegios encontrados"></div>
+      </div>
+      <div class="school-meta">
+        <span id="schoolCountLbl">Cargando directorio oficial de colegios...</span>
+        <span id="schoolSelectedTag" class="mono" style="color:var(--cyan);"></span>
+      </div>
     </div>
 
     <div class="hitos-grid" id="b2bHitos"></div>
@@ -783,6 +832,7 @@
     state.b2bCal = cal;
     btn.parentElement.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
+    updateSchoolCountLabel();
     updateB2B();
   };
 
@@ -885,11 +935,109 @@
     }, 100);
   };
 
+  // ===== DIRECTORIO OFICIAL DE COLEGIOS (12.188 IE · CAL A Y B) =====
+  let SCHOOLS_DB = [];
+  let selectedSchoolMeta = "";
+
+  function normTxt(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function updateSchoolCountLabel() {
+    const lbl = document.getElementById("schoolCountLbl");
+    if (!lbl) return;
+    if (!SCHOOLS_DB.length) {
+      lbl.textContent = "Directorio oficial de colegios listo al escribir.";
+      return;
+    }
+    const calCount = SCHOOLS_DB.filter((r) => r[3] === state.b2bCal).length;
+    lbl.textContent = `${calCount.toLocaleString("es-CO")} colegios oficiales en Calendario ${state.b2bCal} (y ${SCHOOLS_DB.length.toLocaleString("es-CO")} en total).`;
+  }
+
+  async function ensureSchoolsLoaded() {
+    if (SCHOOLS_DB.length) return;
+    try {
+      const res = await fetch("/colegios_colombia.json");
+      if (res.ok) {
+        SCHOOLS_DB = await res.json();
+        updateSchoolCountLabel();
+      }
+    } catch (_) {}
+  }
+
+  window.onSchoolInput = async () => {
+    selectedSchoolMeta = "";
+    const tagEl = document.getElementById("schoolSelectedTag");
+    if (tagEl) tagEl.textContent = "";
+    updateB2B();
+
+    await ensureSchoolsLoaded();
+    const inp = document.getElementById("schoolNameInput");
+    const box = document.getElementById("schoolDropdown");
+    if (!inp || !box) return;
+
+    const q = normTxt(inp.value.trim());
+    if (q.length < 2) {
+      box.classList.add("hidden");
+      return;
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matchesCal = [];
+    const matchesOther = [];
+    for (let i = 0; i < SCHOOLS_DB.length; i++) {
+      const r = SCHOOLS_DB[i];
+      const hay = normTxt(`${r[0]} ${r[1]} ${r[2]} ${r[4]}`);
+      if (terms.every((t) => hay.includes(t))) {
+        if (r[3] === state.b2bCal) matchesCal.push(r);
+        else matchesOther.push(r);
+        if (matchesCal.length >= 12) break;
+      }
+    }
+
+    const list = matchesCal.length ? matchesCal : matchesOther.slice(0, 12);
+    if (!list.length) {
+      box.innerHTML = `<div class="school-opt" style="cursor:default; color:var(--muted);">No encontramos coincidencias exactas en el directorio; puedes dejar escrito el nombre de tu colegio y solicitar la propuesta igual.</div>`;
+      box.classList.remove("hidden");
+      return;
+    }
+
+    const headerNote = !matchesCal.length
+      ? `<div style="padding:7px 14px; font-size:11px; color:var(--amber); border-bottom:1px solid rgba(148,163,184,0.12);">Mostrando coincidencias de otros calendarios (no hallado en Cal. ${state.b2bCal}):</div>`
+      : "";
+
+    box.innerHTML = headerNote + list.map((r, idx) => `
+      <button type="button" class="school-opt" data-idx="${idx}">
+        <strong>${r[0]}</strong>
+        <span>${r[1]}, ${r[2]} · Cal. ${r[3]} · DANE ${r[4]}</span>
+      </button>
+    `).join("");
+
+    box.querySelectorAll("button.school-opt").forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        const r = list[idx];
+        inp.value = `${r[0]} (${r[1]}, ${r[2]})`;
+        selectedSchoolMeta = `Cal. ${r[3]} · DANE ${r[4]}`;
+        if (tagEl) tagEl.textContent = selectedSchoolMeta;
+        box.classList.add("hidden");
+        updateB2B();
+      });
+    });
+    box.classList.remove("hidden");
+  };
+
+  document.addEventListener("click", (e) => {
+    const wrap = document.querySelector(".school-wrap");
+    const box = document.getElementById("schoolDropdown");
+    if (wrap && box && !wrap.contains(e.target)) box.classList.add("hidden");
+  });
+
   // Soporte hash opcional (#b2c o #b2b) para enlaces directos de campaña
   const hash = (window.location.hash || "").toLowerCase();
   if (hash === "#b2c" || hash === "#familias") selectDoor("b2c");
   updateB2B();
   updateB2C();
+  ensureSchoolsLoaded();
 })();
 </script>
 </body>
