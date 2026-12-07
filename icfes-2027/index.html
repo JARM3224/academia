@@ -743,6 +743,22 @@
       </div>
     </div>
   </section>
+
+  <!-- MINI-RETO INTERACTIVO EN VIVO (20 SEGUNDOS SIN REGISTRO) -->
+  <section id="miniRetoPublico" class="card" style="margin-top:22px; border:1px solid rgba(56,232,255,0.28); background:linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(15,35,66,0.95) 100%);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <div>
+        <span class="pill" style="background:rgba(56,232,255,0.14); color:var(--cyan); border:1px solid rgba(56,232,255,0.35);">⚡ PRUEBA LA EXPERIENCIA NDSS EN 20 SEGUNDOS</span>
+        <h2 style="margin:6px 0 2px; font-size:20px; color:#FFFFFF;">Mini-Reto Interactivo ICFES 2027</h2>
+        <p style="margin:0; font-size:13.5px; color:#94A3B8;">Resuelve 3 retos reales con retroalimentación inmediata y siente cómo entrenan nuestros estudiantes.</p>
+      </div>
+      <span id="mrStreakBadge" class="pill" style="background:rgba(245,158,11,0.16); color:#FCD34D; border:1px solid rgba(245,158,11,0.35);">🎯 3 retos listos</span>
+    </div>
+    <div style="width:100%; height:8px; background:rgba(255,255,255,0.10); border-radius:999px; overflow:hidden; margin-bottom:14px;">
+      <div id="mrProgBar" style="width:0%; height:100%; background:linear-gradient(90deg, #38E8FF, #34D399); border-radius:999px; transition:width .3s ease;"></div>
+    </div>
+    <div id="mrBody"></div>
+  </section>
 </main>
 
 <footer>
@@ -1042,6 +1058,121 @@
   updateB2B();
   updateB2C();
   ensureSchoolsLoaded();
+
+  // Mini-Reto Interactivo Público (100% navegador, costo $0)
+  const MR_ITEMS = [
+    {
+      area: "Matemáticas · Razonamiento Cuantitativo",
+      enunciado: "En un grupo de 40 estudiantes, el 25 % obtuvo beca. Si luego ingresan 10 estudiantes más sin beca, ¿qué porcentaje del nuevo grupo tiene beca?",
+      ops: { A: "15 %", B: "20 %", C: "25 %", D: "30 %" },
+      ok: "B",
+      fb: "El 25 % de 40 es 10 becados. Al sumar 10 estudiantes sin beca, el total pasa a 50: 10/50 = 20 %."
+    },
+    {
+      area: "Lectura Crítica · Lectura Inferencial",
+      enunciado: "Un editorial afirma: 'La tecnología no reemplaza al maestro; amplifica su alcance cuando se mide el aprendizaje real'. ¿Cuál es la tesis central?",
+      ops: {
+        A: "La tecnología debe sustituir las clases presenciales.",
+        B: "Las herramientas digitales potencian al docente si se enfocan en resultados.",
+        C: "Medir el aprendizaje impide usar herramientas digitales.",
+        D: "Los docentes no necesitan formación tecnológica."
+      },
+      ok: "B",
+      fb: "El conector 'cuando' condiciona el valor de la tecnología a su uso para medir aprendizaje real junto al maestro."
+    },
+    {
+      area: "Ciencias Naturales · Indagación",
+      enunciado: "Al duplicar la concentración de un reactivo en una reacción controlada a temperatura constante, la velocidad observada aumenta. ¿Qué variable se manipuló?",
+      ops: { A: "La temperatura", B: "La velocidad final", C: "La concentración del reactivo", D: "El volumen del recipiente" },
+      ok: "C",
+      fb: "La variable independiente (manipulada) es la concentración; la temperatura se mantuvo constante y la velocidad fue la variable medida."
+    }
+  ];
+  let mrIdx = 0, mrOk = 0, mrRacha = 0, mrLocked = false;
+
+  function mrBeep(ok) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const c = new Ctx(), o = c.createOscillator(), g = c.createGain();
+      o.type = ok ? "sine" : "triangle";
+      o.frequency.setValueAtTime(ok ? 660 : 210, c.currentTime);
+      if (ok) o.frequency.setValueAtTime(880, c.currentTime + 0.08);
+      g.gain.setValueAtTime(0.06, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.2);
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.21);
+    } catch (_) {}
+  }
+
+  function renderMR() {
+    const body = document.getElementById("mrBody");
+    const bar = document.getElementById("mrProgBar");
+    const badge = document.getElementById("mrStreakBadge");
+    if (!body) return;
+    if (bar) bar.style.width = `${Math.round((mrIdx / MR_ITEMS.length) * 100)}%`;
+    if (badge) badge.textContent = mrRacha >= 2 ? `🔥 Racha x${mrRacha}` : `Reto ${Math.min(mrIdx + 1, MR_ITEMS.length)}/${MR_ITEMS.length}`;
+
+    if (mrIdx >= MR_ITEMS.length) {
+      if (bar) bar.style.width = "100%";
+      body.innerHTML = `
+        <div style="padding:14px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(52,211,153,0.4);">
+          <strong style="font-size:16px; color:#6EE7B7;">🎉 ¡Mini-Reto completado! ${mrOk}/${MR_ITEMS.length} aciertos</strong>
+          <p style="margin:6px 0 12px; font-size:13.5px; color:#E2E8F0;">Así funciona la <strong>Práctica Libre NDSS</strong> por dentro: retroalimentación inmediata, cero relleno y rutas personalizadas por brechas.</p>
+          <div class="cta-row">
+            <a href="https://ndss-calificador.pages.dev/inscripcion" class="btn btn-cyan">Matricularme y desbloquear los 30+ retos →</a>
+            <button type="button" id="mrReplayBtn" class="btn">🔁 Volver a jugar</button>
+          </div>
+        </div>`;
+      const rp = document.getElementById("mrReplayBtn");
+      if (rp) rp.addEventListener("click", () => { mrIdx = 0; mrOk = 0; mrRacha = 0; mrLocked = false; renderMR(); });
+      return;
+    }
+
+    const q = MR_ITEMS[mrIdx];
+    body.innerHTML = `
+      <div style="font-size:11.5px; color:var(--cyan); font-weight:700; margin-bottom:4px;">${q.area}</div>
+      <div style="font-size:15px; font-weight:700; color:#FFFFFF; margin-bottom:12px; line-height:1.45;">${q.enunciado}</div>
+      <div id="mrOpts" style="display:grid; gap:8px;">
+        ${Object.entries(q.ops).map(([k, v]) => `
+          <button type="button" data-k="${k}" class="btn" style="justify-content:flex-start; text-align:left; padding:10px 12px; background:rgba(255,255,255,0.05); border:1px solid rgba(148,163,184,0.25); color:#F8FAFC;">
+            <strong style="color:var(--cyan); margin-right:8px;">${k}.</strong> <span>${v}</span>
+          </button>`).join("")}
+      </div>
+      <div id="mrFb" class="hidden" style="margin-top:12px;"></div>`;
+
+    body.querySelectorAll("#mrOpts button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (mrLocked) return;
+        mrLocked = true;
+        const k = btn.getAttribute("data-k");
+        const isOk = k === q.ok;
+        if (isOk) { mrOk++; mrRacha++; } else { mrRacha = 0; }
+        mrBeep(isOk);
+        body.querySelectorAll("#mrOpts button").forEach((b) => {
+          const bk = b.getAttribute("data-k");
+          b.disabled = true;
+          if (bk === q.ok) { b.style.borderColor = "#34D399"; b.style.background = "rgba(16,185,129,0.18)"; }
+          else if (bk === k && !isOk) { b.style.borderColor = "#F87171"; b.style.background = "rgba(239,68,68,0.18)"; }
+        });
+        const fb = document.getElementById("mrFb");
+        if (fb) {
+          fb.classList.remove("hidden");
+          fb.innerHTML = `
+            <div style="padding:10px 12px; border-radius:10px; background:${isOk ? "rgba(16,185,129,0.12)" : "rgba(245,158,11,0.12)"}; border:1px solid ${isOk ? "rgba(52,211,153,0.4)" : "rgba(251,191,36,0.4)"}; font-size:13px; color:#F8FAFC;">
+              <strong>${isOk ? "✅ ¡Excelente!" : `💡 Clave correcta: ${q.ok}`}</strong> ${q.fb}
+              <div style="margin-top:8px;">
+                <button type="button" id="mrNextBtn" class="btn btn-cyan" style="padding:7px 14px; font-size:12.5px;">${mrIdx + 1 < MR_ITEMS.length ? "Siguiente reto →" : "Ver resultado 🏁"}</button>
+              </div>
+            </div>`;
+          document.getElementById("mrNextBtn").addEventListener("click", () => {
+            mrIdx++; mrLocked = false; renderMR();
+          });
+        }
+      });
+    });
+  }
+  renderMR();
 })();
 </script>
 </body>
